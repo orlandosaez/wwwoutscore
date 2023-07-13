@@ -1,0 +1,41 @@
+.btn:hover {
+  background-color: #cdffdb;
+  color: #18663f !important;
+}
+.btn:active {
+  background-color: #00ff96;
+  color: #18663f !important;
+}
+.animated-text {
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.fade-in {
+  animation-name: fade-in;
+  animation-duration: 1s;
+}
+
+.fade-out {
+  animation-name: fade-out;
+  animation-duration: 1s;
+  animation-delay: 0.5s;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
