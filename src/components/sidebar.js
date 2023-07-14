@@ -1,120 +1,132 @@
-import React from "react";
-import logo from "../assest/img/logo.png";
-// import profileicon from '../../Assets/img/profileicon.svg'
-// import SubscriptionIcon from '../../Assets/img/subscriptionicon.svg'
-// import SignalIcon from '../../Assets/img/signalicon.svg'
-// import ReferralIcon from '../../Assets/img/referralicon.svg'
-// import HelpIcon from '../../Assets/img/helpicon.svg'
-// import SettingIcon from '../../Assets/img/settingicon.svg'
-// import LogoutIcon from '../../Assets/img/logouticon.svg'
-import "./docs.css";
-// import icon from '../../Assets/img/Vector.svg'
-export default function Sidebar() {
+import React from 'react';
+import reseticon from '../assest/img/reseticon.svg'
+import faqicon from '../assest/img/faqicon.svg'
+import helpicon from '../assest/img/helpicon.svg'
+import logo from '../assest/img/logo.png'
+import  hamburger  from '../assest/img/hamburger.svg';
+import locationicon from '../assest/img/locationicon.svg'
+
+const styles = {
+  dpnone:{
+    display: 'none !important',
+  }
+}
+
+function Sidebar({children}) {
+  const handleHamburger = () =>{
+    if(document.getElementById('smallsidebar').classList.contains('d-none')){
+      document.getElementById('smallsidebar').classList.remove('d-none')
+      document.getElementById('sidebar').classList.add('d-none')
+    } 
+    else{
+      document.getElementById('smallsidebar').classList.add('d-none')
+      document.getElementById('sidebar').classList.remove('d-none')
+    }
+  }
+
+  
   return (
-    <div
-      className="d-flex flex-column flex-shrink-0 p-3 bg-light"
-      style={{ width: "280px" }}
-    >
-      <a
-        href="/"
-        className="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none"
+    <div className='row' >
+
+
+    <div className=" sidebar col-2 col-md-1 d-flex align-item-end   flex-column " style={{ 
+            backgroundColor: '#168356',
+            height:'100vh',
+            //dont display it
+          }}
+          id='smallsidebar'
+          >
+            <div className='d-flex bd-highlight align-items-center px-4 py-2 '>
+
+              <div style={{ 
+                padding: '2vh',
+              }} className='hamburger' onClick={()=>handleHamburger()} >
+              <img src={hamburger}  alt="hamburger" className='ml-auto bd-highlight' id='hamburger' />
+
+              </div>
+              
+            </div>
+            
+
+            <div className='py-5 my-5'>
+            <ul>
+              <li className='d-flex'>
+                <img src={reseticon} className='px-2 py-3' alt="reseticon" />
+              </li>
+              <li className='d-flex'>
+                <img src={faqicon} alt="reseticon" className='px-2 py-3' />
+              </li>
+              <li className='d-flex'>
+                <img src={helpicon} alt="reseticon" className='px-2 py-3' />
+              </li>
+            </ul>
+
+            </div>
+              
+            <div className=' d-flex mt-auto p-2'>
+          <img src={locationicon} className='px-4 py-3' alt='locicon' />
+         
+        </div>
+          </div>
+
+
+
+
+
+      <div className="  sidebar col-2 col-md-3 d-flex align-item-end flex-column d-none" style={{ 
+        backgroundColor: '#168356',
+        height:'100vh',
+        //dont display it
+        // display: 'none',
+      }}
+      id='sidebar'
       >
-        <svg className="bi me-2" width={40} height={32}>
-          <use xlinkHref="#bootstrap" />
-        </svg>
-        <span className="fs-4">Sidebar</span>
-      </a>
-      <hr />
-      <ul className="nav nav-pills flex-column mb-auto">
-        <li className="nav-item">
-          <a href="#" className="nav-link active" aria-current="page">
-            <svg className="bi me-2" width={16} height={16}>
-              <use xlinkHref="#home" />
-            </svg>
-            Home
-          </a>
-        </li>
-        <li>
-          <a href="#" className="nav-link link-dark">
-            <svg className="bi me-2" width={16} height={16}>
-              <use xlinkHref="#speedometer2" />
-            </svg>
-            Dashboard
-          </a>
-        </li>
-        <li>
-          <a href="#" className="nav-link link-dark">
-            <svg className="bi me-2" width={16} height={16}>
-              <use xlinkHref="#table" />
-            </svg>
-            Orders
-          </a>
-        </li>
-        <li>
-          <a href="#" className="nav-link link-dark">
-            <svg className="bi me-2" width={16} height={16}>
-              <use xlinkHref="#grid" />
-            </svg>
-            Products
-          </a>
-        </li>
-        <li>
-          <a href="#" className="nav-link link-dark">
-            <svg className="bi me-2" width={16} height={16}>
-              <use xlinkHref="#people-circle" />
-            </svg>
-            Customers
-          </a>
-        </li>
-      </ul>
-      <hr />
-      <div className="dropdown">
-        <a
-          href="#"
-          className="d-flex align-items-center link-dark text-decoration-none dropdown-toggle"
-          id="dropdownUser2"
-          data-bs-toggle="dropdown"
-          aria-expanded="false"
-        >
-          <img
-            src="https://github.com/mdo.png"
-            alt=""
-            width={32}
-            height={32}
-            className="rounded-circle me-2"
-          />
-          <strong>mdo</strong>
-        </a>
-        <ul
-          className="dropdown-menu text-small shadow"
-          aria-labelledby="dropdownUser2"
-          style={{}}
-        >
-          <li>
-            <a className="dropdown-item" href="#">
-              New project...
-            </a>
+        <div className='d-flex bd-highlight align-items-center px-4 py-2 '>
+          <img src={logo} alt="avatar" className='rounded-circle ' style={{width:'50px', height:'50px'}} />
+          <h3 className='text-light p-2 flex-grow-1 bd-highlight'>LAIM</h3>
+
+          <div style={{ 
+            padding: '2vh',
+            // backgroundColor: 'blue',
+           }} className='hamburger'  onClick={()=>handleHamburger()}>
+          <img src={hamburger} alt="hamburger" className='ml-auto bd-highlight' id='hamburger' />
+
+          </div>
+          
+        </div>
+        
+
+        <div className='py-5 my-5'>
+        <ul>
+          <li className='d-flex'>
+            <img src={reseticon} alt="reseticon" />
+            <h3 className='p-2 text-light'>Reset Chat</h3>
           </li>
-          <li>
-            <a className="dropdown-item" href="#">
-              Settings
-            </a>
+          <li className='d-flex'>
+            <img src={faqicon} alt="reseticon" />
+            <h3 className='p-2 text-light'>FAQ</h3>
           </li>
-          <li>
-            <a className="dropdown-item" href="#">
-              Profile
-            </a>
-          </li>
-          <li>
-            <hr className="dropdown-divider" />
-          </li>
-          <li>
-            <a className="dropdown-item" href="#">
-              Sign out
-            </a>
+          <li className='d-flex'>
+            <img src={helpicon} alt="reseticon" />
+            <h3 className='p-2 text-light'>Help</h3>
           </li>
         </ul>
+
+        </div>
+        <div className=' d-flex mt-auto p-2'>
+          <img src={locationicon} />
+          <h3 className='text-light pt-2 px-3' >Alaska, USA</h3> {/* update this line */}
+         
+        </div>
+        <a href='#' className='text-dark px-5'>Change Location</a>
+        
+      </div>
+      <div className='col p-0 m-0'>
+        {children}
       </div>
     </div>
   );
 }
+
+export default Sidebar;
+

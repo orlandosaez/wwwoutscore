@@ -3,11 +3,14 @@ import { style } from "../js/style";
 import Sociallink from "./sociallink";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "react-router-dom";
+
 const SignupForm = () => {
   // Handle form submission
   const handleSubmit = (event) => {
     event.preventDefault();
     // Implement your sign-in logic here
+    window.location.href = "/index";
   };
 
   return (
@@ -69,7 +72,7 @@ const SignupForm = () => {
         </div>
       </div>
       <div className="mb-3 col-7 text-end mx-auto">
-        <a href="">Forget Password?</a>
+        <Link to="forgetpass">Forget Password?</Link>
       </div>
       <button type="submit" className="btn  px-5 mx-auto" style={style.button}>
         Sign Up
@@ -77,7 +80,7 @@ const SignupForm = () => {
       <br />
       <br />
       <br />
-      <Sociallink />
+      <Sociallink heading={'SignIn now'} route={'/'} />
     </form>
   );
 };

@@ -4,12 +4,14 @@ import Sidebar from './sidebar';
 import Footer from "./footer";
 export default function dashboard(){
     return(
+      <Sidebar >
         <div className="dashboard">
       <Header />
       <div className="container-fluid">
         <div className="row">
           <div className="col-md-3">
-            <Sidebar />
+           
+            
           </div>
           <div className="col-md-9">
             {/* Main content */}
@@ -19,5 +21,6 @@ export default function dashboard(){
       </div>
       <Footer />
     </div>
+    </Sidebar>
     )
 }

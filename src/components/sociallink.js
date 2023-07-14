@@ -2,7 +2,9 @@ import React from "react";
 import { style } from "../js/style";
 import google from "../assest/img/google 1.png";
 import facebook from "../assest/img/facebook 1.png";
-const sociallink = () => {
+import { Link } from "react-router-dom";
+
+const sociallink = ({heading, route}) => {
     return (
         <div>
         <div className="row col-7 mx-auto">
@@ -41,7 +43,7 @@ const sociallink = () => {
       <div className="mb-3 col-7 mx-auto">
         <p className="text-end ">
           Don’t Have an account?
-          <a href=""> Signup Now.</a>
+          <Link to={route}> {heading}</Link>
         </p>
       </div>
       </div>

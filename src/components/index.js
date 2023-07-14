@@ -3,6 +3,7 @@ import IndexHeader from "./indexHeader";
 import IndexFooter from "./indexFooter";
 import { style } from "../js/style";
 import AnimatedText from "./animated";
+import { Link } from "react-router-dom";
 const index = () => {
   return (
     <div className=" dashboard " style={style.button}>
@@ -46,9 +47,9 @@ const index = () => {
                   </button>
                 </div>
                 <div className="px-2 bd-highlight">
-                  <button type="btn" className="btn  px-4 text-white border">
+                  <Link to="/signup"><button type="btn" className="btn  px-4 text-white border">
                     Register
-                  </button>
+                  </button></Link>
                 </div>
               </div>
               <br />

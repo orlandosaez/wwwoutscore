@@ -1,6 +1,7 @@
 import React from "react";
 import logo from "../assest/img/logo.png";
 import "./style.css"
+import { Link } from "react-router-dom";
 const indexHeader = () => {
   return (
     <header className="header">
@@ -15,9 +16,9 @@ const indexHeader = () => {
           </button>
         </div>
         <div className="my-auto px-2 bd-highlight">
-          <button type="btn" className="btn  px-4 text-white border">
+          <Link to='/signup'><button type="btn" className="btn  px-4 text-white border">
             Register
-          </button>
+          </button></Link>
         </div>
       </div>
       

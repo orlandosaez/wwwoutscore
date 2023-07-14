@@ -3,11 +3,16 @@ import { style } from "../js/style";
 import Sociallink from "./sociallink";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "react-router-dom";
+
+
 const SignInForm = () => {
   // Handle form submission
   const handleSubmit = (event) => {
     event.preventDefault();
     // Implement your sign-in logic here
+    // console.log(event.target.email.value);
+    window.location.href= "/index";
   };
 
   return (
@@ -54,7 +59,7 @@ const SignInForm = () => {
         </div>
       </div>
       <div className="mb-3 col-7 text-end mx-auto">
-        <a href="">Forget Password?</a>
+        <Link to="forgetpass">Forget Password?</Link>
       </div>
       <button type="submit" className="btn  px-5 mx-auto" style={style.button}>
         Log In
@@ -62,7 +67,7 @@ const SignInForm = () => {
       <br />
       <br />
       <br />
-      <Sociallink />
+      <Sociallink heading={"SignUp Now"} route={"signup"} />
     </form>
   );
 };
