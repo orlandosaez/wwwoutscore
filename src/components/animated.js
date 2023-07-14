@@ -1,69 +1,63 @@
 import React, { useState, useEffect } from "react";
+import { style } from "../js/style";
 import "./style.css";
 
 function AnimatedText() {
   const [currentText, setCurrentText] = useState("");
-  const [isFading, setIsFading] = useState(false);
-
-  const texts = [
-    "Liam can help you unleash your yield potential",
-    "Transform your business",
-    "Boost your productivity",
-    "Drive innovation",
-    // Add more texts here
-  ];
-
-  let currentSentenceIndex = 0;
-  let currentLetterIndex = 0;
+  const [currentLetter, setCurrentLetter] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      if (
-        !isFading &&
-        currentLetterIndex < texts[currentSentenceIndex].length
-      ) {
-        setCurrentText(
-          (prevText) =>
-            prevText + texts[currentSentenceIndex][currentLetterIndex]
-        );
-        currentLetterIndex++;
-      } else if (
-        !isFading &&
-        currentSentenceIndex === texts.length - 1 &&
-        currentLetterIndex === texts[currentSentenceIndex].length
-      ) {
-        setIsFading(true);
+    const texts = [
+      "can help you unleash your yield potential.",
+      "can tell you know how much rain your field got yesterday.",
+      "can explain how you can enhance your soil health.",
+      "can recommend the best fungicide for your field and rate according to the growth variability in your field.",
+      "can reveal what fields are more productive and profitable, and why.",
+      // Add more texts here
+    ];
+
+    let sentenceIndex = 0;
+    let letterIndex = 0;
+    let interval;
+
+    const animateLetters = () => {
+      setCurrentLetter(letterIndex);
+      if (letterIndex < texts[sentenceIndex].length) {
+        letterIndex++;
+      } else {
+        clearInterval(interval);
+        setIsAnimating(false);
         setTimeout(() => {
-          setIsFading(false);
-          setCurrentText("");
-          currentLetterIndex = 0;
-          currentSentenceIndex = 1;
-        }, 1000);
-      } else if (
-        !isFading &&
-        currentLetterIndex === texts[currentSentenceIndex].length
-      ) {
-        setIsFading(true);
-        setTimeout(() => {
-          setIsFading(false);
-          setCurrentText("");
-          currentLetterIndex = 0;
-          currentSentenceIndex++;
-        }, 1000);
+          letterIndex = 0;
+          sentenceIndex = (sentenceIndex + 1) % texts.length;
+          setIsAnimating(true);
+          startAnimation();
+        }, 1000); // Delay before starting the animation for the next sentence (adjust as needed)
       }
-    }, 100);
-    alert(interval);
-    return () => clearInterval(interval);
-  }, [currentSentenceIndex, currentLetterIndex, isFading]);
+    };
+
+    const startAnimation = () => {
+      setCurrentText(texts[sentenceIndex]);
+      setIsAnimating(true);
+      interval = setInterval(animateLetters, 200); // Interval between each letter animation (adjust as needed)
+    };
+
+    startAnimation();
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, []);
 
   return (
-    <div>
-      <h1 className={`animated-text ${isFading ? "fade-out" : "fade-in"}`}>
-        {currentText}
-      </h1>
-    </div>
+    <h1
+      className={`dashboard-heading animated-text ${isAnimating ? "fade-in" : "fade-out"}`}
+      style={style.dashboardheading}
+    ><span style={{ color: "#00FF96" }}>Liam </span>
+      {currentText.substring(0, currentLetter + 1)}
+    </h1>
   );
 }
 
 export default AnimatedText;
-

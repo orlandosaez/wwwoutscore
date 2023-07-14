@@ -21,12 +21,11 @@ const index = () => {
               <br />
               <br />
               <br />
-
-              <h1 className="col-11" style={style.dashboardheading}>
-                {" "}
-                <span style={{ color: "#00FF96" }}>Liam</span>
-                {/* <AnimatedText /> */}
-              </h1>
+                <h1 className="col-11" >
+                  {" "}
+                  
+                  <AnimatedText />
+                </h1>
               <br />
               <p>
                 Meet Liam: your digital agronomy collaborator, boost the

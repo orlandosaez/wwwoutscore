@@ -3,12 +3,12 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.min.js";
 // import SignupPage from "./components/signuppage";
 // import Forgetpasspage from "./components/forgetpasspage";
-// import Index from "./components/index";
-import Dashboard from "./components/dashboard";
+import Index from "./components/index";
+// import Dashboard from "./components/dashboard";
 function App() {
   return (
-    <Dashboard />
-    // <Index />
+    // <Dashboard />
+    <Index />
     // <Forgetpasspage />
     // <SignupPage />;
   );
