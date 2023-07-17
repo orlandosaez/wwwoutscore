@@ -8,11 +8,17 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faThumbsUp, faThumbsDown } from "@fortawesome/free-solid-svg-icons";
 export default function Chat() {
   // on click "what i can do for you button"
-  const whatcanido = () => {
-    var whatcanidosection = document.getElementById("what-can-ido-section");
-    if (whatcanidosection.style.display === "none") {
-      whatcanidosection.style.display = "block";
+  const whatcanido = (e,id) => { 
+    var whatcanidosection = document.getElementById(id);
+    if (whatcanidosection.classList.contains('d-none')) {
+      whatcanidosection.classList.remove('d-none');
+      e.currentTarget.style.backgroundColor = "#00FF96";
     }
+    else {
+      whatcanidosection.classList.add('d-none');
+      e.currentTarget.style.backgroundColor = "transparent";
+    }
+
   };
 
   //for like and deslike button
@@ -29,18 +35,29 @@ export default function Chat() {
   };
 
   const handleDislike = () => {
-    var dislikeform = document.getElementById("dislike-form");
-    if (dislikeform.style.display === "none") {
-      dislikeform.style.display = "block";
-    }
 
-    setLiked(false);
-    setDisliked(true);
+    console.log('dislike')
+    var dislikeform = document.getElementById("dislike-form");
+    if (dislikeform.classList.contains("d-none")) {
+      dislikeform.classList.remove("d-none");
+      setLiked(false);
+      setDisliked(true);
+    }
+    else{
+      dislikeform.classList.add("d-none");
+      setLiked(false);
+      setDisliked(false);
+  
+    }
+    
+
   };
 
   //for checkbox button
   const [isIrrelevant, setIsIrrelevant] = useState(false);
   const [isNotFactual, setIsNotFactual] = useState(false);
+
+  
 
   const handleIrrelevantChange = () => {
     setIsIrrelevant(!isIrrelevant);
@@ -49,12 +66,13 @@ export default function Chat() {
   const handleNotFactualChange = () => {
     setIsNotFactual(!isNotFactual);
   };
+ 
 
   return (
     <div className="" id="yoyo" style={{}}>
       
       <Button
-        onClick={whatcanido}
+        onClick={(e)=>{whatcanido(e,'what-can-ido-section')}}
         style={{
           border: "1px solid rgba(42, 142, 99, 0.29)",
         }}
@@ -67,9 +85,58 @@ export default function Chat() {
       <Button
         style={{ border: "1px solid rgba(42, 142, 99, 0.29)" }}
         className={"btn  btn-md rounded-4 m-3 chatbutton"}
+        onClick={(e)=>{whatcanido(e,'how-can-we-talk-section')}}
       >
         <span style={{ color: "#168356" }}>How can we talk?</span>
       </Button>
+
+      <div id="how-can-we-talk-section" className="d-none">
+        <div className="d-flex bd-highlight align-items-center px-4  ">
+          <img
+            src={avatar}
+            alt="avatar"
+            className="rounded-circle "
+            style={{ width: "30px", height: "30px" }}
+          />
+          <h4
+            className=" p-2 flex-grow-1 bd-highlight"
+            style={{ color: "#168356" }}
+          >
+            What can I do?
+          </h4>
+        </div>
+        <div
+          className="mx-4 rounded my-2"
+          style={{ backgroundColor: "#E5F7EA" }}
+        >
+          <div className=" px-5 d-flex pt-4 ">
+            <img
+              src={logo}
+              alt="logo"
+              className="rounded-circle "
+              style={{ width: "50px", height: "50px" }}
+            />
+            <p
+              className=" px-4 flex-grow-1 bd-highlight"
+              style={{ fontSize: "16px" }}
+            >
+              I'm LAIM, Here is how we can talk You can try:
+              
+              <div>
+                <p style={{ color:'#168356' }}>Why should I get the new Starfile 7000 tractor?</p>
+                <p style={{ color:'#168356' }}>How much non-residual herbicide will I save using see and spray technology?</p>
+                <p style={{ color:'#168356' }}>Should I upgrade my case combine to an axial-flow 250 series?</p>
+              </div>
+            </p>
+            <br/>
+            
+          </div>
+        </div>
+      </div>
+
+
+
+
       <div id="what-can-ido-section" className="d-none">
         <div className="d-flex bd-highlight align-items-center px-4  ">
           <img
@@ -145,9 +212,9 @@ export default function Chat() {
         </div>
 
         <div
-          className="mx-4 py-3 rounded my-3 "
+          className="mx-4 py-3 rounded my-3 d-none"
           id="dislike-form"
-          style={{ backgroundColor: "#E5F7EA", display: "none" }}
+          style={{ backgroundColor: "#E5F7EA" }}
         >
           <h4
             className="px-5"

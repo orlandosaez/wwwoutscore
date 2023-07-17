@@ -21,7 +21,7 @@ export default function ChatInput() {
     return (
         <div style={{ 
             border: '2px solid #e0e0e0',
-            width: '100%',
+            width: '70%',
             display: 'flex',
          }}
          className='rounded-4'>

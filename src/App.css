@@ -66,5 +66,5 @@ p{
 
 .chatbutton:focus{
   border:none;
-  background-color: #00FF96;
+  /* background-color: #00FF96; */
 }
