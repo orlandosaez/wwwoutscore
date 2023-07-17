@@ -11,9 +11,9 @@ const indexHeader = () => {
           <img src={logo} className="img-fluid" alt="Background" />
         </div>
         <div className="my-auto px-2 bd-highlight">
-          <button type="btn" className="btn  px-4 text-white border">
-            FAQ
-          </button>
+        <Link to='/signin'><button type="btn" className="btn  px-4 text-white border">
+            Login
+          </button></Link>
         </div>
         <div className="my-auto px-2 bd-highlight">
           <Link to='/signup'><button type="btn" className="btn  px-4 text-white border">

@@ -22,11 +22,10 @@ const index = () => {
               <br />
               <br />
               <br />
-                <h1 className="col-11" >
-                  {" "}
-                  
-                  <AnimatedText />
-                </h1>
+              <h1 className="col-11">
+                {" "}
+                <AnimatedText />
+              </h1>
               <br />
               <p>
                 Meet Liam: your digital agronomy collaborator, boost the
@@ -41,14 +40,18 @@ const index = () => {
               <br />
               <div className="d-flex flex-row-reverse bd-highlight">
                 <div className="px-2 bd-highlight">
-                  <button type="btn" className="btn  px-4 text-white border">
-                    FAQ
-                  </button>
+                  <Link to="/signin">
+                    <button type="btn" className="btn  px-4 text-white border">
+                      Login
+                    </button>
+                  </Link>
                 </div>
                 <div className="px-2 bd-highlight">
-                  <Link to="/signup"><button type="btn" className="btn  px-4 text-white border">
-                    Register
-                  </button></Link>
+                  <Link to="/signup">
+                    <button type="btn" className="btn  px-4 text-white border">
+                      Register
+                    </button>
+                  </Link>
                 </div>
               </div>
               <br />

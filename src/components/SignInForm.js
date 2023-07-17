@@ -59,15 +59,16 @@ const SignInForm = () => {
         </div>
       </div>
       <div className="mb-3 col-7 text-end mx-auto">
-        <Link to="forgetpass">Forget Password?</Link>
+        <Link to="/forgetpass">Forget Password?</Link>
       </div>
+      <Link to="/dashboard">
       <button type="submit" className="btn  px-5 mx-auto" style={style.button}>
         Log In
-      </button>
+      </button></Link>
       <br />
       <br />
       <br />
-      <Sociallink heading={"SignUp Now"} route={"signup"} />
+      <Sociallink heading={"SignUp Now"} route={"/signup"} />
     </form>
   );
 };

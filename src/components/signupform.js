@@ -72,7 +72,7 @@ const SignupForm = () => {
         </div>
       </div>
       <div className="mb-3 col-7 text-end mx-auto">
-        <Link to="forgetpass">Forget Password?</Link>
+        <Link to="/forgetpass">Forget Password?</Link>
       </div>
       <button type="submit" className="btn  px-5 mx-auto" style={style.button}>
         Sign Up
@@ -80,7 +80,7 @@ const SignupForm = () => {
       <br />
       <br />
       <br />
-      <Sociallink heading={'SignIn now'} route={'/'} />
+      <Sociallink heading={'SignIn now'} route={'/signin'} />
     </form>
   );
 };

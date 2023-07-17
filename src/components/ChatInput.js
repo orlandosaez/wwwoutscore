@@ -21,7 +21,7 @@ export default function ChatInput() {
     return (
         <div style={{ 
             border: '2px solid #e0e0e0',
-            width: '70%',
+            width: '100%',
             display: 'flex',
          }}
          className='rounded-4'>
@@ -42,7 +42,7 @@ export default function ChatInput() {
                     color: '#000',
                     backgroundColor: '#fff',
                 }}
-
+ 
             >
             </input>
             <Button

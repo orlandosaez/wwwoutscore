@@ -1,7 +1,7 @@
 import React from "react";
 import { style } from "../js/style";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 const forgetpassform = () => {
   // Handle form submission
   const handleSubmit = (event) => {

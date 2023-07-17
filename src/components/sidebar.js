@@ -31,7 +31,7 @@ function Sidebar({children}) {
 
     <div className=" sidebar col-2 col-md-1 d-flex align-item-end   flex-column " style={{ 
             backgroundColor: '#168356',
-            height:'100vh',
+            height:'',
             //dont display it
           }}
           id='smallsidebar'
@@ -75,14 +75,14 @@ function Sidebar({children}) {
 
       <div className="  sidebar col-2 col-md-3 d-flex align-item-end flex-column d-none" style={{ 
         backgroundColor: '#168356',
-        height:'100vh',
+        height:'',
         //dont display it
         // display: 'none',
       }}
       id='sidebar'
       >
         <div className='d-flex bd-highlight align-items-center px-4 py-2 '>
-          <img src={logo} alt="avatar" className='rounded-circle ' style={{width:'50px', height:'50px'}} />
+          <img src={logo} alt="logo" className='rounded-circle ' style={{width:'50px', height:'50px'}} />
           <h3 className='text-light p-2 flex-grow-1 bd-highlight'>LAIM</h3>
 
           <div style={{ 
