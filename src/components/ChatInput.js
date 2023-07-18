@@ -21,10 +21,9 @@ export default function ChatInput() {
     return (
         <div style={{ 
             border: '2px solid #e0e0e0',
-            width: '70%',
             display: 'flex',
          }}
-         className='rounded-4'>
+         className='rounded-4 col col-md-9 col-sm-2'>
             <input
                 type="text"
                 placeholder={'Type a message...'}

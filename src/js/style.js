@@ -11,12 +11,11 @@ export const style = {
   },
   heading: {
     fontFamily: "Inter",
-    fontSize: "48px",
-    fontWeight: "700",
+    fontSize: "40px",
+    // fontWeight: "700",
   },
   div: {
-    height: "20vh",
-    // background: "blue",
+    margin: "1%",
   },
   signinbody: {
     background: "#F9F9F9",

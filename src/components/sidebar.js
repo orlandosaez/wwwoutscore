@@ -27,7 +27,9 @@ function Sidebar({ children }) {
   };
 
   return (
-    <div className="row">
+    <div className="row" style={{ 
+      // maxWidth: "100vw",
+     }}>
       <div
         className=" sidebar col-3 col-md-1 d-flex align-item-end d-none flex-column "
         style={{
@@ -147,7 +149,7 @@ function Sidebar({ children }) {
           Change Location
         </a>
       </div>
-      <div className="col p-0 m-0">{children}</div>
+      <div className="col p-0 m-0" >{children}</div>
     </div>
   );
 }

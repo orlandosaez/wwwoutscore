@@ -6,20 +6,18 @@ import Chat from "./Chat";
 import { Routes, Route } from "react-router-dom";
 export default function dashboard(){
     return(
-      <Sidebar >
-        <div className="dashboard">
-      <Header />
       <div className="container-fluid">
-        <div className="row">
-          
-          
-            
-            <Chat/>
-          
+        <Sidebar >
+        <div className="dashboard">
+          <Header />
+          <div className="container-fluid">
+            <div className="row">
+              <Chat/>
+            </div>
+          </div>
+          <Footer />
         </div>
-      </div>
-      <Footer />
+      </Sidebar>
     </div>
-    </Sidebar>
     )
 }

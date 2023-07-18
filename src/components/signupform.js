@@ -16,15 +16,15 @@ const SignupForm = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="border rounded-2 text-center py-5 bg-white  "
+      className="border rounded-2 text-center py-4 bg-white  "
       style={style.signin}
     >
-      <h1 className="fw-bold" style={style.heading}>
+      <h2 className="fw-bold" style={style.heading}>
         Sign Up
-      </h1>
-      <p className="h4 fw-light">Create a free account and join us.</p>
+      </h2>
+      <p className="h5 fw-light">Create a free account and join us.</p>
       <br />
-      <div className="mb-3 col-10 mx-auto">
+      <div className=" col-10 mx-auto">
         <div className="input-group mb-3">
           <span className="input-group-text">
             {" "}
