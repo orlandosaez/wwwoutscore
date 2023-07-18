@@ -16,10 +16,10 @@ const index = () => {
           <div className="row">
             <div className="col-1"></div>
             <div className="col-10">
-              <br />
-              <br />
-              <br />
-              <br />
+              <br className="d-none d-md-block"/>
+              <br className="d-none d-md-block"/>
+              <br className="d-none d-md-block" />
+              <br className="d-none d-md-block"/>
               <br />
               <br />
               <h1 className="col-11">
@@ -54,8 +54,8 @@ const index = () => {
                   </Link>
                 </div>
               </div>
-              <br />
-              <br />
+              <br className="d-none d-md-block"/>
+              <br className="d-none d-md-block"/>
               <br />
               <br />
             </div>

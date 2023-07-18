@@ -6,6 +6,9 @@
   background-color: #00ff96;
   color: #18663f !important;
 }
+.sidebar-text{
+  fill:red !important;
+}
 @keyframes text-animation {
   from {
     opacity: 0;
@@ -31,5 +34,11 @@
 @media screen and (max-width: 750px) {
   .dashboard-heading {
     font-size: 30px !important;
+  }
+  h1{
+    font-size: 35px !important;
+  }
+  body{
+    overflow-x: hidden !important;
   }
 }

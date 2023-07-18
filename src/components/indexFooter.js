@@ -14,13 +14,13 @@ const indexFooter = () => {
         <div className="flex-grow-1 bd-highlight p-2">
           <p style={{ fontSize: "16px" }}>All Rights Reserved © LIAM 2023</p>
         </div>
-        <div className=" px-3 bd-highlight">
+        <div className=" px-2 bd-highlight">
           <FontAwesomeIcon icon={faInstagram} style={style.socialicons} />
         </div>
         <div className="px-3 bd-highlight">
           <FontAwesomeIcon icon={faFacebook} style={style.socialicons} />
         </div>
-        <div className=" px-3 bd-highlight">
+        <div className=" px-2 bd-highlight">
           <FontAwesomeIcon icon={faTwitter} style={style.socialicons} />
         </div>
       </div>

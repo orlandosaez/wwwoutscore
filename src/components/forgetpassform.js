@@ -15,18 +15,15 @@ const forgetpassform = () => {
       className="border rounded-2 text-center py-5 bg-white  "
       style={style.signin}
     >
+      
       <br /><br />
-      <br />
-      <br /><br />
-      <br />
-      <br />
       <h1 className="fw-bold" style={style.heading}>
       Forget Password
       </h1>
       <p className="h4 fw-light">Don’t worry. Enter your email to reset password.</p>
       <br />
       <br />
-      <div className="mb-3 col-7 mx-auto">
+      <div className="mb-3 col-10 mx-auto">
         <div className="input-group mb-3">
           <span className="input-group-text">
             {" "}
@@ -46,11 +43,6 @@ const forgetpassform = () => {
         Send
       </button>
       <br /><br />
-      <br />
-      <br />
-      <br />
-      <br />
-      <br />
       <br />
       <br />
     </form>

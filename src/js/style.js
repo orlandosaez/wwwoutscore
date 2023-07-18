@@ -31,7 +31,8 @@ export const style = {
     background:"#18663F"
   },
   socialicons:{
-    fontSize:"38px"
+    fontSize:"30px"
   }
+  
 };
 

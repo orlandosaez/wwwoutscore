@@ -21,14 +21,12 @@ const SignInForm = () => {
       className="border rounded-2 text-center py-5 bg-white  "
       style={style.signin}
     >
-      <br />
       <h1 className="fw-bold" style={style.heading}>
         Sign In
       </h1>
       <p className="h4 fw-light">Welcome! Login to existing Account</p>
       <br />
-      <br />
-      <div className="mb-3 col-7 mx-auto">
+      <div className="mb-3 col-10 mx-auto">
         <div className="input-group mb-3">
           <span className="input-group-text">
             {" "}
@@ -43,7 +41,7 @@ const SignInForm = () => {
           />
         </div>
       </div>
-      <div className="mb-1 col-7 mx-auto">
+      <div className="mb-1 col-10 mx-auto">
         <div className="input-group mb-3">
           <span className="input-group-text">
             {" "}
@@ -58,7 +56,7 @@ const SignInForm = () => {
           />
         </div>
       </div>
-      <div className="mb-3 col-7 text-end mx-auto">
+      <div className="mb-3 col-10 text-end mx-auto">
         <Link to="/forgetpass">Forget Password?</Link>
       </div>
       <Link to="/dashboard">
@@ -67,8 +65,7 @@ const SignInForm = () => {
       </button></Link>
       <br />
       <br />
-      <br />
-      <Sociallink heading={"SignUp Now"} route={"/signup"} />
+      <Sociallink heading={"Signup Now"} route={"/signup"} />
     </form>
   );
 };

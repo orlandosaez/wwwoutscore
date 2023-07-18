@@ -11,7 +11,7 @@ const SignInPage = () => {
       className="sign-in-page row align-items-center"
       style={style.signinbody}
     >
-      <div style={style.div}> </div>
+      <div style={style.div} className="d-none d-md-block"> </div>
 
       <div className="image-container col-lg-6 col-md-6 col-12  d-none d-md-block d-sm-none">
         {/* Add your image here */}
@@ -21,7 +21,7 @@ const SignInPage = () => {
         {/* Add your sign-in form component here */}
         <SignInForm />
       </div>
-      <div style={style.div}> </div>
+      <div style={style.div} className="d-none d-md-block"> </div>
     </div>
   );
 };

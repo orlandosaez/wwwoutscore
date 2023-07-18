@@ -11,37 +11,28 @@ const sociallink = ({heading, route}) => {
         <div className="col">
           <hr />
         </div>
-        <div className="col-auto  ">or</div>
+        <div className="col-auto  ">or login with</div>
         <div className="col">
           <hr />
         </div>
       </div>
-      <br />
-      <div className="d-flex justify-content-center mb-3 col-7 mx-auto border p-3">
+      <div className="d-flex justify-content-center mb-3 col-7 mx-auto p-3">
         <img
           src={google}
           alt="Background"
           className="px-3"
           style={style.facebook}
         />
-        <p>
-          Login with <span className="fw-bold">Google</span>
-        </p>
-      </div>
-      <div className="d-flex justify-content-center mb-3 col-7 mx-auto border p-3">
         <img
           src={facebook}
           alt="Background"
           className="px-3"
           style={style.facebook}
         />
-        <p>
-          Login with <span className="fw-bold">Facebook</span>
-        </p>
       </div>
-      <br />
-      <div className="mb-3 col-7 mx-auto">
-        <p className="text-end ">
+      
+      <div className="mb-3 col-lg-10 col-12 mx-auto">
+        <p className=" ">
           Don’t Have an account?
           <Link to={route}> {heading}</Link>
         </p>
