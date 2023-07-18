@@ -69,7 +69,7 @@ export default function Chat() {
  
 
   return (
-    <div className="" id="yoyo" style={{}}>
+    <div className="overflow-auto" id="yoyo" style={{height:"90vh"}}>
       
       <Button
         onClick={(e)=>{whatcanido(e,'what-can-ido-section')}}
@@ -91,20 +91,7 @@ export default function Chat() {
       </Button>
 
       <div id="how-can-we-talk-section" className="d-none">
-        <div className="d-flex bd-highlight align-items-center px-4  ">
-          <img
-            src={avatar}
-            alt="avatar"
-            className="rounded-circle "
-            style={{ width: "30px", height: "30px" }}
-          />
-          <h4
-            className=" p-2 flex-grow-1 bd-highlight"
-            style={{ color: "#168356" }}
-          >
-            What can I do?
-          </h4>
-        </div>
+        
         <div
           className="mx-4 rounded my-2"
           style={{ backgroundColor: "#E5F7EA" }}
