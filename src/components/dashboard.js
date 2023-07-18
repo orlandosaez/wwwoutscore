@@ -13,7 +13,7 @@ export default function dashboard(){
         <div className="row">
           
           
-            {/* Main content */}
+            
             <Chat/>
           
         </div>
