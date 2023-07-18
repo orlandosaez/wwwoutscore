@@ -29,7 +29,7 @@ function Sidebar({children}) {
     <div className='row' >
 
 
-    <div className=" sidebar col-2 col-md-1 d-flex align-item-end d-none flex-column " style={{ 
+    <div className=" sidebar col-3 col-md-1 d-flex align-item-end d-none flex-column " style={{ 
             backgroundColor: '#168356',
             height:'100vh',
             //dont display it
@@ -73,9 +73,11 @@ function Sidebar({children}) {
 
 
 
-      <div className="  sidebar col-2 col-md-3 d-flex align-item-end flex-column" style={{ 
+      <div className="  sidebar col-7 col-md-3 d-flex align-item-end flex-column" style={{ 
         backgroundColor: '#168356',
         height:'100vh',
+        // position: 'absolute',
+        // zIndex: '1',
         //dont display it
         // display: 'none',
       }}
