@@ -1,16 +1,80 @@
-import React from "react";
+import React , {useEffect, useState}from "react";
 import { style } from "../js/style";
 import Sociallink from "./sociallink";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
+import axios from "axios";
 
 const SignupForm = () => {
+
+  const [city,setcity]=useState('')
+  const [country,setcountry]=useState('')
+  const [state,setstate]=useState('')
+  
+  
+  useEffect( ()=>{
+
+    if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition( async (position)=>{
+        await axios.get(`https://us1.locationiq.com/v1/reverse?key=pk.53366cb9c6abb1eceb25965a37306fb8&lat=34.190053&lon=73.2374056&format=json`).then((res)=>{
+          // console.log(res.data)
+          setcity(res.data.address.city)
+          setcountry(res.data.address.country)
+          setstate(res.data.address.state)
+
+        })
+        .catch((err)=>{
+          console.log(err)
+        })
+
+        console.log(city,country,state)
+      })
+  }
+}
+  ,[])
   // Handle form submission
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+
+    console.log(event.target.confirmpassword.value);
+
+    if(event.target.password.value!==event.target.confirmpassword.value){
+      alert("Password not matched")
+      return
+    }
+    else{
+      const data = JSON.stringify({
+        email: event.target.email.value,
+        password: event.target.password.value,
+        city:city,
+        country:country,
+        state:state
+
+      });
+  
+      const config = {
+        method: 'post', // Use 'post' for login requests
+        maxBodyLength: Infinity,
+        url: 'http://www.outscore.com/api/signup',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        data: data,
+      };
+  
+      try {
+        const response = await axios.request(config);
+        console.log(JSON.stringify(response.data));
+        window.location.href= "/signin";
+        // dispatch(userActions.setAuthToken(response.data.token));
+      } catch (error) {
+        console.log(error);
+      }
+  
+    }
     // Implement your sign-in logic here
-    window.location.href = "/index";
+    // window.location.href = "/index";
   };
 
   return (
@@ -50,6 +114,7 @@ const SignupForm = () => {
             className="form-control p-3"
             placeholder="Enter Password"
             id="password"
+            name="password"
             required
           />
         </div>
@@ -64,7 +129,8 @@ const SignupForm = () => {
             type="password"
             className="form-control p-3"
             placeholder="Retype Password"
-            id="password"
+            id="confirmpassword"
+            name="confirmpassword"
             required
           />
         </div>

@@ -7,6 +7,7 @@ import logo from "../assest/img/logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faThumbsUp, faThumbsDown } from "@fortawesome/free-solid-svg-icons";
 import { useSelector } from "react-redux/es/hooks/useSelector";
+import axios from "axios";
 
 export default function Chat() {
     //for like and deslike button
@@ -28,19 +29,6 @@ export default function Chat() {
 
   },[whatcanidosec,howcanwetalk]);
 
-
-  useEffect
-  (()=>{
-    if(navigator.geolocation){
-      navigator.geolocation.getCurrentPosition((position)=>{
-        console.log(position.coords.latitude,position.coords.longitude)
-      })
-    }
-
-    console.log(data.auth_token);
-
-  }
-  ,[]);
 
 
 
