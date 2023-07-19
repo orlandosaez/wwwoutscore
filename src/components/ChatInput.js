@@ -5,12 +5,13 @@ import axios from 'axios';
 import FormData from 'form-data';
 import Button from './button';
 import { useSelector } from 'react-redux/es/hooks/useSelector';
-
+import { faSync } from '@fortawesome/free-solid-svg-icons';
 
 export default function ChatInput({chat,setchat}) {
     const auth_token = useSelector((state) => state.user.auth_token);
     let data = new FormData();
     const [message, setMessage] = useState('');
+    const [isLoading, setisLoading] = useState(false);
     data.append('question', message);
     let config = {
         method: 'post',
@@ -29,6 +30,7 @@ export default function ChatInput({chat,setchat}) {
 
         setchat([...chat, { type:'req',message: message }]);
         setMessage('');
+        setisLoading(true);
         await 
         axios.request(config)
         .then((response) => {
@@ -38,6 +40,8 @@ export default function ChatInput({chat,setchat}) {
           
         .catch((error) => {
           console.log(error);
+        }).finally(()=>{
+            setisLoading(false);
         });
         
     };
@@ -76,10 +80,25 @@ export default function ChatInput({chat,setchat}) {
                 }}
  
             />
+
+            <div
+                style={{
+                    width: '5%',
+                    height: '50px',
+                    border: 'none',
+                    outline: 'none',
+                    backgroundColor: '#fff',
+                    borderRadius: '0 5px 5px 0',
+                }}
+                className={`mx-3 ${isLoading ? 'd-block' : 'd-none'}`}
+            >
+                <FontAwesomeIcon className='my-3' icon={faSync} spin />
+            </div>
+            
         
             <Button
                 style={{
-                    width: '5%',
+                    width: '4%',
                     height: '50px',
                     border: 'none',
                     outline: 'none',

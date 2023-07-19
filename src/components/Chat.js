@@ -39,10 +39,20 @@ export default function Chat() {
     setDisliked(false);
   };
 
-  const handleDislike = () => {
+  const handleDislike = (e,id) => {
+    console.log(id)
+    e.preventDefault();
+    if(document.getElementById(id).classList.contains('d-none')){
+      document.getElementById(id).classList.remove('d-none')
+      e.currentTarget.style.backgroundColor = "#168356";
+      e.currentTarget.style.color = '#fff'
+    }
+    else{
+      document.getElementById(id).classList.add('d-none')
+      e.currentTarget.style.backgroundColor = "transparent";
+      e.currentTarget.style.color = '#168356'
+    }
     setDisliked(true);
-    setLiked(false);  
-
   };
 
 
@@ -338,24 +348,24 @@ export default function Chat() {
               onClick={handleLike}
               className={`btn ${liked ? "btn-primary" : "btn-outline-success"}`}
               style={{
-                borderColor: liked ? "#168356" : "#168356",
-                backgroundColor: liked ? "#168356" : "transparent",
-                color: liked ? "#fff" : "#168356",
+                borderColor: "#168356",
+                backgroundColor: "transparent",
+                color: "#168356",
               }}
             >
               <FontAwesomeIcon icon={faThumbsUp} />
             </button>
             <div className="px-3"></div> 
             <button
-              onClick={(e)=>{handleDislike();}}
+              onClick={(e)=>{handleDislike(e,`dislike-form-${index}`);}}
               className={`btn ${
                 disliked ? "btn-primary" : "btn-outline-danger"
               }`}
               id="dislike"
               style={{
-                borderColor: disliked ? "#168356" : "#168356",
-                backgroundColor: disliked ? "#168356" : "transparent",
-                color: disliked ? "#fff" : "#168356",
+                borderColor: "#168356",
+                backgroundColor: "transparent",
+                color:"#168356",
 
               }}
             >
@@ -365,8 +375,8 @@ export default function Chat() {
         </div>
 
         <div
-          className={'mx-4 py-3 rounded my-3'+(disliked ? '' : ' d-none')}
-          id="dislike-form"
+          className={'mx-4 py-3 rounded my-3 d-none'}
+          id={`dislike-form-${index}`}
           style={{ backgroundColor: "#E5F7EA" }}
         >
           <h4

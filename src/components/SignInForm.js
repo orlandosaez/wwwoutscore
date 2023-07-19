@@ -2,7 +2,7 @@ import React from "react";
 import { style } from "../js/style";
 import Sociallink from "./sociallink";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDisplay, faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { userActions } from "./Redux/userslice";
@@ -38,22 +38,9 @@ const SignInForm = () => {
       console.log(JSON.stringify(response.data.auth_token));
       dispatch(userActions.setAuthToken(response.data.auth_token));
       window.location.href= "/dashboard";
-      // dispatch(userActions.setAuthToken(response.data.token));
     } catch (error) {
       console.log(error);
     }
-
-    // Implement your sign-in logic here
-    // console.log(event.target.email.value);
-
-    // console.log(userActions);
-    // dispatch(userActions.setUserInfo({email:event.target.email.value}));
-
-
-
-
-
-    
   };
 
   return (
