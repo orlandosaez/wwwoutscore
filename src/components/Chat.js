@@ -279,13 +279,12 @@ export default function Chat() {
         </div>
       </div>
       <div
-        className="d-flex
+        className="d-flex col-12
             flex-column
             justify-content-bottom
             align-items-bottom
             px-4 py-2"
         style={{
-          position: "absolute",
           bottom: 0,
           width: "100%",
         }}
