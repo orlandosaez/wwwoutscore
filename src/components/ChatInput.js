@@ -1,15 +1,43 @@
 import React, { useState } from 'react';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaperPlane, faMicrophone } from "@fortawesome/free-solid-svg-icons";
+import axios from 'axios';
+import FormData from 'form-data';
 import Button from './button';
-export default function ChatInput() {
-    const [message, setMessage] = useState('');
 
-    const handleSendMessage = () => {
-        if (message.trim() !== '') {
-            // onSendMessage(message);
-            setMessage('');
-        }
+
+export default function ChatInput({chat,setchat}) {
+    let data = new FormData();
+    const [message, setMessage] = useState('');
+    data.append('question', message);
+    let config = {
+        method: 'post',
+        maxBodyLength: Infinity,
+        url: 'http://www.outscore.com/api/agronomyBot',
+        headers: { 
+          'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2OTA2MjEwMDcsImlhdCI6MTY4OTc1NTE0Nywic3ViIjo0fQ.qvwo4OGH6oxPz4bxvh1vauyVISXBS3Cu3F0dbEhgQgc', 
+        },
+        data : data
+      };
+    
+
+    const handleSendMessage = async (e) => {
+        console.log(message)
+        e.preventDefault();
+
+        setchat([...chat, { type:'req',message: message }]);
+        setMessage('');
+        await 
+        axios.request(config)
+        .then((response) => {
+            console.log(JSON.stringify(response.data.responce));
+            setchat((prevChat) => [...prevChat, { type: 'res', message: response.data.responce }]);
+          })
+          
+        .catch((error) => {
+          console.log(error);
+        });
+        
     };
 
     const handleKeyDown = (event) => {
@@ -19,11 +47,14 @@ export default function ChatInput() {
     };
 
     return (
-        <div style={{ 
+        <form onSubmit={(e)=>{
+            handleSendMessage(e);
+        }}>
+            <div style={{ 
             border: '2px solid #e0e0e0',
             display: 'flex',
          }}
-         className='rounded-4 col col-md-9 col-sm-2'>
+         className='rounded-4 col col-md-12 col-sm-2'>
             <input
                 type="text"
                 placeholder={'Type a message...'}
@@ -42,20 +73,8 @@ export default function ChatInput() {
                     backgroundColor: '#fff',
                 }}
  
-            >
-            </input>
-            <Button
-                style={{
-                    width: '5%',
-                    height: '50px',
-                    border: 'none',
-                    outline: 'none',
-                    backgroundColor: '#fff',
-                    borderRadius: '0 5px 5px 0',
-                }}
-            >
-                <FontAwesomeIcon icon={faMicrophone} />
-            </Button>
+            />
+        
             <Button
                 style={{
                     width: '5%',
@@ -66,7 +85,9 @@ export default function ChatInput() {
                     borderRadius: '0 5px 5px 0',
                 }}
                 className={'mx-3'}
-                onClick={handleSendMessage}
+                onClick={(e)=>{
+                    handleSendMessage(e);
+                }}
             >
                 <FontAwesomeIcon icon={faPaperPlane} />
             </Button>
@@ -74,5 +95,6 @@ export default function ChatInput() {
             
 
         </div>
+        </form>
     );
 }

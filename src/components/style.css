@@ -9,7 +9,7 @@
 .sidebar-menu:hover .sidebar-icon {
   fill: #00FF96 !important;
 }
-.sidebar-menu:hover .sidebar-text {
+.sidebar-menu:hover .sidebar-text, .sidebar-text:hover {
   color: #00FF96 !important;
 }
 @keyframes text-animation {
@@ -35,6 +35,11 @@
 }
 
 @media screen and (max-width: 750px) {
+
+  #smallsidebar, #sidebar{
+    display: none !important;
+  }
+
   .dashboard-heading {
     font-size: 30px !important;
   }
