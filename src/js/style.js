@@ -28,7 +28,7 @@ export const style = {
     color:"#A1FFD8"
   },
   dashboardcontent:{
-    // height:'50vh !important',
+    // height:'1000% !important',
     background:"#18663F"
   },
   socialicons:{

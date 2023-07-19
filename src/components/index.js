@@ -19,7 +19,7 @@ const index = () => {
           {/* Add your dashboard content here */}
           <div className="row px-5" style={{  }}>
             {/* <div className="col-1"></div> */}
-            <div className="">
+            <div className="" style={{height:"100%"}}>
               <br className="d-none d-md-block"/>
               <br className="d-none d-md-block"/>
               <br className="d-none d-md-block" />
@@ -27,7 +27,7 @@ const index = () => {
               <br />
               <br />
               <h1 className="dashboard-heading-div" style={{ 
-                height:'30vh'
+                minHeight:'30vh', height:"auto"
                }}>
                 {" "}
                 <AnimatedText />
