@@ -2,17 +2,58 @@ import React from "react";
 import { style } from "../js/style";
 import Sociallink from "./sociallink";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
+import { faDisplay, faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
-
+import { useDispatch } from "react-redux";
+import { userActions } from "./Redux/userslice";
+import axios from "axios";
 
 const SignInForm = () => {
+
+  const dispatch = useDispatch();
+
+
+
+  const handleSubmit = async (event) => {
   // Handle form submission
-  const handleSubmit = (event) => {
     event.preventDefault();
+
+    const data = JSON.stringify({
+      email: event.target.email.value,
+      password: event.target.password.value,
+    });
+
+    const config = {
+      method: 'post', // Use 'post' for login requests
+      maxBodyLength: Infinity,
+      url: 'http://www.outscore.com/api/login',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      data: data,
+    };
+
+    try {
+      const response = await axios.request(config);
+      console.log(JSON.stringify(response.data.auth_token));
+      dispatch(userActions.setAuthToken(response.data.auth_token));
+      window.location.href= "/dashboard";
+      // dispatch(userActions.setAuthToken(response.data.token));
+    } catch (error) {
+      console.log(error);
+    }
+
     // Implement your sign-in logic here
     // console.log(event.target.email.value);
-    window.location.href= "/index";
+
+    // console.log(userActions);
+    // dispatch(userActions.setUserInfo({email:event.target.email.value}));
+
+
+
+
+
+    
   };
 
   return (
@@ -59,10 +100,11 @@ const SignInForm = () => {
       <div className="mb-3 col-10 text-end mx-auto">
         <Link to="/forgetpass">Forgot Password?</Link>
       </div>
-      <Link to="/dashboard">
+      {/* <Link to="/dashboard"> */}
       <button type="submit" className="btn  px-5 mx-auto" style={style.button}>
         Log In
-      </button></Link>
+      </button>
+      {/* </Link> */}
       <br />
       <br />
       <Sociallink heading={"Sign Up Now"} route={"/signup"} />

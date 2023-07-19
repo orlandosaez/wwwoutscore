@@ -4,9 +4,11 @@ import { faPaperPlane, faMicrophone } from "@fortawesome/free-solid-svg-icons";
 import axios from 'axios';
 import FormData from 'form-data';
 import Button from './button';
+import { useSelector } from 'react-redux/es/hooks/useSelector';
 
 
 export default function ChatInput({chat,setchat}) {
+    const auth_token = useSelector((state) => state.user.auth_token);
     let data = new FormData();
     const [message, setMessage] = useState('');
     data.append('question', message);
@@ -15,7 +17,7 @@ export default function ChatInput({chat,setchat}) {
         maxBodyLength: Infinity,
         url: 'http://www.outscore.com/api/agronomyBot',
         headers: { 
-          'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2OTA2MjEwMDcsImlhdCI6MTY4OTc1NTE0Nywic3ViIjo0fQ.qvwo4OGH6oxPz4bxvh1vauyVISXBS3Cu3F0dbEhgQgc', 
+          'Authorization': `Bearer ${auth_token}`, 
         },
         data : data
       };

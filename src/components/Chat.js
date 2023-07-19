@@ -6,6 +6,8 @@ import avatar from "../assest/img/avatar.png";
 import logo from "../assest/img/logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faThumbsUp, faThumbsDown } from "@fortawesome/free-solid-svg-icons";
+import { useSelector } from "react-redux/es/hooks/useSelector";
+
 export default function Chat() {
     //for like and deslike button
     const [liked, setLiked] = useState(false);
@@ -19,6 +21,9 @@ export default function Chat() {
     const [isIrrelevant, setIsIrrelevant] = useState(false);
     const [isNotFactual, setIsNotFactual] = useState(false);
 
+    const data = useSelector(
+      (state) => state.user
+    );
   useEffect(()=>{
 
   },[whatcanidosec,howcanwetalk]);
@@ -31,7 +36,9 @@ export default function Chat() {
         console.log(position.coords.latitude,position.coords.longitude)
       })
     }
-    
+
+    console.log(data.auth_token);
+
   }
   ,[]);
 
