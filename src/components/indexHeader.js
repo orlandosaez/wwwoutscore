@@ -8,7 +8,10 @@ const indexHeader = () => {
       {/* Add your header content here */}
       <div className="d-flex bd-highlight">
         <div className="flex-grow-1 bd-highlight p-2">
-          <img src={logo} className="img-fluid" alt="Background" />
+          <Link to='/'>
+            <img src={logo} className="img-fluid" alt="Background" />
+          </Link>
+          
         </div>
         <div className="my-auto px-2 bd-highlight">
         <Link to='/signin'><button type="btn" className="btn  px-4 text-white border">
@@ -16,9 +19,11 @@ const indexHeader = () => {
           </button></Link>
         </div>
         <div className="my-auto px-2 bd-highlight">
-          <Link to='/signup'><button type="btn" className="btn  px-4 text-white border">
-            Register
-          </button></Link>
+          {/* <Link to='/signup'> */}
+            <button type="btn" className="btn  px-4 text-white border">
+              FAQ
+          </button>
+          {/* </Link> */}
         </div>
       </div>
       

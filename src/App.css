@@ -74,4 +74,8 @@ p{
   body{
     overflow-x: hidden !important;
   }
+
+  p{
+    font-size: 14px;
+  }
 }

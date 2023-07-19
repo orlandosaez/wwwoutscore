@@ -40,7 +40,7 @@ function AnimatedText() {
     const startAnimation = () => {
       setCurrentText(texts[sentenceIndex]);
       setIsAnimating(true);
-      interval = setInterval(animateLetters, 200); // Interval between each letter animation (adjust as needed)
+      interval = setInterval(animateLetters, 50); // Interval between each letter animation (adjust as needed)
     };
 
     startAnimation();

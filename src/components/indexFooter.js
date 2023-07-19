@@ -12,8 +12,9 @@ const indexFooter = () => {
       {/* Add your footer content here */}
       <div className="d-flex bd-highlight">
         <div className="flex-grow-1 bd-highlight p-2">
-          <p style={{ fontSize: "16px" }}>All Rights Reserved © LIAM 2023</p>
+          <p style={{ fontSize: "16px" }} className="text-light">All Rights Reserved © 2023. Leadership in Agronomy Management.</p>
         </div>
+
         <div className=" px-2 bd-highlight">
           <FontAwesomeIcon icon={faInstagram} style={style.socialicons} />
         </div>
@@ -23,6 +24,7 @@ const indexFooter = () => {
         <div className=" px-2 bd-highlight">
           <FontAwesomeIcon icon={faTwitter} style={style.socialicons} />
         </div>
+       
       </div>
     </footer>
   );

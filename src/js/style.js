@@ -18,18 +18,21 @@ export const style = {
     margin: "1%",
   },
   signinbody: {
+    padding: "0px",
     background: "#F9F9F9",
   },
   dashboardheading: {
     fontFamily: "Inter",
-    fontSize: "60px",
+    fontSize: "67px",
     fontWeight: "700",
     color:"#A1FFD8"
   },
   dashboardcontent:{
+    // height:'50vh !important',
     background:"#18663F"
   },
   socialicons:{
+    color:"white",
     fontSize:"30px"
   }
   

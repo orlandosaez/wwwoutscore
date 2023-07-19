@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { Form } from "react-bootstrap";
 import ChatInput from "./ChatInput";
 import Button from "./button";
@@ -7,55 +7,38 @@ import logo from "../assest/img/logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faThumbsUp, faThumbsDown } from "@fortawesome/free-solid-svg-icons";
 export default function Chat() {
-  // on click "what i can do for you button"
-  const whatcanido = (e,id) => { 
-    var whatcanidosection = document.getElementById(id);
-    if (whatcanidosection.classList.contains('d-none')) {
-      whatcanidosection.classList.remove('d-none');
-      e.currentTarget.style.backgroundColor = "#00FF96";
-    }
-    else {
-      whatcanidosection.classList.add('d-none');
-      e.currentTarget.style.backgroundColor = "transparent";
-    }
+    //for like and deslike button
+    const [liked, setLiked] = useState(false);
+    const [disliked, setDisliked] = useState(false);
+    const [whatcanidosec, setWhatcanidosec] = useState(false);
+    const [howcanwetalk, setHowcanwetalk] = useState(false);
+      //for checkbox button
+    const [isIrrelevant, setIsIrrelevant] = useState(false);
+    const [isNotFactual, setIsNotFactual] = useState(false);
 
-  };
+  useEffect(()=>{
 
-  //for like and deslike button
-  const [liked, setLiked] = useState(false);
-  const [disliked, setDisliked] = useState(false);
+  },[whatcanidosec,howcanwetalk]);
+
+
+
+
+
 
   const handleLike = () => {
-    var dislikeform = document.getElementById("dislike-form");
-    if (dislikeform.style.display === "block") {
-      dislikeform.style.display = "none";
-    }
+    // write rest of the writing logic here
+
     setLiked(true);
     setDisliked(false);
   };
 
   const handleDislike = () => {
-
-    console.log('dislike')
-    var dislikeform = document.getElementById("dislike-form");
-    if (dislikeform.classList.contains("d-none")) {
-      dislikeform.classList.remove("d-none");
-      setLiked(false);
-      setDisliked(true);
-    }
-    else{
-      dislikeform.classList.add("d-none");
-      setLiked(false);
-      setDisliked(false);
-  
-    }
-    
+    setDisliked(true);
+    setLiked(false);  
 
   };
 
-  //for checkbox button
-  const [isIrrelevant, setIsIrrelevant] = useState(false);
-  const [isNotFactual, setIsNotFactual] = useState(false);
+
 
   
 
@@ -72,9 +55,16 @@ export default function Chat() {
     <div className="overflow-auto" id="yoyo" style={{height:"90vh"}}>
       
       <Button
-        onClick={(e)=>{whatcanido(e,'what-can-ido-section')}}
+        onClick={(e)=>{
+            setWhatcanidosec(!whatcanidosec);
+            setHowcanwetalk(false)
+            setDisliked(false);
+            setLiked(false);
+          }
+        }
         style={{
           border: "1px solid rgba(42, 142, 99, 0.29)",
+          backgroundColor : whatcanidosec ? "#00FF96" : "transparent"
         }}
         id="what-can-ido"
         className={"btn  btn-md rounded-4 m-3 chatbutton"}
@@ -83,14 +73,19 @@ export default function Chat() {
       </Button>
 
       <Button
-        style={{ border: "1px solid rgba(42, 142, 99, 0.29)" }}
+        style={{ border: "1px solid rgba(42, 142, 99, 0.29)",
+        backgroundColor : howcanwetalk ? "#00FF96" : "transparent" }}
         className={"btn  btn-md rounded-4 m-3 chatbutton"}
-        onClick={(e)=>{whatcanido(e,'how-can-we-talk-section')}}
+        onClick={(e)=>{
+            setHowcanwetalk(!howcanwetalk);
+            setWhatcanidosec(false)
+          }
+        }
       >
         <span style={{ color: "#168356" }}>How can we talk?</span>
       </Button>
 
-      <div id="how-can-we-talk-section" className="d-none">
+      <div id="how-can-we-talk-section" className={howcanwetalk ? '' : 'd-none'}>
         
         <div
           className="mx-4 rounded my-2"
@@ -107,7 +102,7 @@ export default function Chat() {
               className=" px-4 flex-grow-1 bd-highlight"
               style={{ fontSize: "16px" }}
             >
-              I'm LAIM, Here is how we can talk You can try:
+              I'm LIAM, Here is how we can talk You can try:
               
               <div>
                 <p style={{ color:'#168356' }}>Why should I get the new Starfile 7000 tractor?</p>
@@ -124,7 +119,7 @@ export default function Chat() {
 
 
 
-      <div id="what-can-ido-section" className="d-none">
+      <div id="what-can-ido-section" className={whatcanidosec ? '' : 'd-none'}>
         <div className="d-flex bd-highlight align-items-center px-4  ">
           <img
             src={avatar}
@@ -182,7 +177,7 @@ export default function Chat() {
             </button>
             <div className="px-3"></div> {/* Add padding between buttons */}
             <button
-              onClick={handleDislike}
+              onClick={(e)=>{handleDislike();}}
               className={`btn ${
                 disliked ? "btn-primary" : "btn-outline-danger"
               }`}
@@ -191,6 +186,7 @@ export default function Chat() {
                 borderColor: disliked ? "#168356" : "#168356",
                 backgroundColor: disliked ? "#168356" : "transparent",
                 color: disliked ? "#fff" : "#168356",
+
               }}
             >
               <FontAwesomeIcon icon={faThumbsDown} />
@@ -199,7 +195,7 @@ export default function Chat() {
         </div>
 
         <div
-          className="mx-4 py-3 rounded my-3 d-none"
+          className={'mx-4 py-3 rounded my-3'+(disliked ? '' : ' d-none')}
           id="dislike-form"
           style={{ backgroundColor: "#E5F7EA" }}
         >
@@ -302,8 +298,7 @@ export default function Chat() {
           }}
           className="m-2"
         >
-          Laim may display inaccurate or offensive information that doesn't
-          represent Laim views.
+          LIAM is an experiment and may display innacurate information.
         </p>
       </div>
     </div>

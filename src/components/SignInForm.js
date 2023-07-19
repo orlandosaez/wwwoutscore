@@ -35,7 +35,7 @@ const SignInForm = () => {
           <input
             type="email"
             className="form-control p-3"
-            placeholder="Enter email address here"
+            placeholder="Email address"
             id="email"
             required
           />
@@ -50,14 +50,14 @@ const SignInForm = () => {
           <input
             type="password"
             className="form-control p-3"
-            placeholder="Enter Your Password here"
+            placeholder="Enter Password"
             id="password"
             required
           />
         </div>
       </div>
       <div className="mb-3 col-10 text-end mx-auto">
-        <Link to="/forgetpass">Forget Password?</Link>
+        <Link to="/forgetpass">Forgot Password?</Link>
       </div>
       <Link to="/dashboard">
       <button type="submit" className="btn  px-5 mx-auto" style={style.button}>
@@ -65,7 +65,7 @@ const SignInForm = () => {
       </button></Link>
       <br />
       <br />
-      <Sociallink heading={"Signup Now"} route={"/signup"} />
+      <Sociallink heading={"Sign Up Now"} route={"/signup"} />
     </form>
   );
 };
