@@ -6,8 +6,11 @@
   background-color: #00ff96;
   color: #18663f !important;
 }
-.sidebar-text{
-  fill:red !important;
+.sidebar-menu:hover .sidebar-icon {
+  fill: #00FF96 !important;
+}
+.sidebar-menu:hover .sidebar-text {
+  color: #00FF96 !important;
 }
 @keyframes text-animation {
   from {
@@ -23,22 +26,22 @@
 }
 .fade-in {
   opacity: 1;
-    transition: opacity 1s ease;
+  transition: opacity 1s ease;
 }
 
 .fade-out {
   opacity: 1;
-    transition: opacity 1s ease;
+  transition: opacity 1s ease;
 }
 
 @media screen and (max-width: 750px) {
   .dashboard-heading {
     font-size: 30px !important;
   }
-  h1{
+  h1 {
     font-size: 35px !important;
   }
-  body{
+  body {
     overflow-x: hidden !important;
   }
 }
