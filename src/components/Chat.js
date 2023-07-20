@@ -29,18 +29,32 @@ export default function Chat() {
 
   },[whatcanidosec,howcanwetalk]);
 
-
-
-
-  const handleLike = () => {
+  const handleLike = (e, id) => {
     // write rest of the writing logic here
-
+  
+    console.log(e.currentTarget.style.backgroundColor);
+    document.getElementById(id).classList.add('d-none');
+  
+    // Get the computed background color
+    const computedColor = window.getComputedStyle(e.currentTarget).backgroundColor;
+  
+    if (computedColor === "rgb(22, 131, 86)") {
+      console.log('if');
+      e.currentTarget.style.backgroundColor = "transparent";
+      e.currentTarget.style.color = '#168356';
+    } else {
+      console.log('else');
+      e.currentTarget.style.backgroundColor = "#168356";
+      e.currentTarget.style.color = '#fff';
+    }
+  
     setLiked(true);
     setDisliked(false);
   };
+  
 
   const handleDislike = (e,id) => {
-    console.log(id)
+    console.log(e.currentTarget.style.color)
     e.preventDefault();
     if(document.getElementById(id).classList.contains('d-none')){
       document.getElementById(id).classList.remove('d-none')
@@ -345,7 +359,8 @@ export default function Chat() {
           <div className="d-inline-block d-flex px-5 pb-4">
             <div className="ms-5 ps-4"></div>{" "}
             <button
-              onClick={handleLike}
+              id="likebutton"
+              onClick={(e)=>{handleLike(e,`dislike-form-${index}`)}}
               className={`btn ${liked ? "btn-primary" : "btn-outline-success"}`}
               style={{
                 borderColor: "#168356",
@@ -357,6 +372,7 @@ export default function Chat() {
             </button>
             <div className="px-3"></div> 
             <button
+              id='dislikebutton'
               onClick={(e)=>{handleDislike(e,`dislike-form-${index}`);}}
               className={`btn ${
                 disliked ? "btn-primary" : "btn-outline-danger"
