@@ -56,11 +56,11 @@ const index = () => {
                   </Link>
                 </div>
                 <div className="px-2 bd-highlight">
-                  {/* <Link to="/signup"> */}
+                  <Link to="/faq">
                     <button type="btn" className="btn  px-4 text-white border">
                       FAQ
                     </button>
-                  {/* </Link> */}
+                  </Link>
                 </div>
               </div>
               <br className="d-none d-md-block"/>

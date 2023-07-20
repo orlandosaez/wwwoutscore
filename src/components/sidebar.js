@@ -205,14 +205,14 @@ function Sidebar({ children }) {
         }}
         id="sidebar"
       >
-        <div className="d-flex bd-highlight align-items-center px-4 py-2 ">
+        <div className="d-flex bd-highlight align-items-center px-4 py-2 " >
           <img
             src={logo}
             alt="logo"
             className="rounded-circle "
             style={{ width: "50px", height: "50px" }}
           />
-          <h3 className="text-light p-2 flex-grow-1 bd-highlight">LAIM</h3>
+          <h3 className="text-light p-2 flex-grow-1 bd-highlight">LIAM</h3>
 
           <div
             style={{

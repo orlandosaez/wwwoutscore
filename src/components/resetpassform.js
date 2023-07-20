@@ -1,0 +1,61 @@
+import React from "react";
+import { style } from "../js/style";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+const Resetpassform = () => {
+  return (
+    <form
+      onSubmit=""
+      className="border rounded-2 text-center py-5 bg-white  "
+      style={style.signin}
+    >
+      
+      <br /><br />
+      <h1 className="fw-bold" style={style.heading}>
+      Change Password
+      </h1>
+      <p className="h4 fw-light">Enter your new password.</p>
+      <br />
+      <br />
+      <div className="mb-3 col-10 mx-auto">
+        <div className="input-group mb-3">
+          <span className="input-group-text">
+            {" "}
+            <FontAwesomeIcon icon={faEnvelope} />
+          </span>
+          <input
+            type="password"
+            className="form-control p-3"
+            placeholder="New Password "
+            id="password"
+            required
+          />
+        </div>
+      </div>
+      <div className="mb-3 col-10 mx-auto">
+        <div className="input-group mb-3">
+          <span className="input-group-text">
+            {" "}
+            <FontAwesomeIcon icon={faEnvelope} />
+          </span>
+          <input
+            type="password"
+            className="form-control p-3"
+            placeholder="Confirm Password"
+            id="password"
+            required
+          />
+        </div>
+      </div>
+      <br/>
+      <button type="submit" className="btn  px-5 mx-auto" style={style.button}>
+        Send
+      </button>
+      <br /><br />
+      <br />
+      <br />
+    </form>
+  );
+};
+
+export default Resetpassform;

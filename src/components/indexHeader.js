@@ -19,11 +19,11 @@ const indexHeader = () => {
           </button></Link>
         </div>
         <div className="my-auto px-2 bd-highlight">
-          {/* <Link to='/signup'> */}
+          <Link to='/faq'>
             <button type="btn" className="btn  px-4 text-white border">
               FAQ
           </button>
-          {/* </Link> */}
+          </Link>
         </div>
       </div>
       

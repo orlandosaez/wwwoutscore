@@ -4,9 +4,11 @@ import "bootstrap/dist/js/bootstrap.min.js";
 import SignupPage from "./components/signuppage";
 import Forgetpasspage from "./components/forgetpasspage";
 import SignInPage from "./components/SignInPage";
-import Dashboard from "./components/dashboard"
+import Dashboard from "./components/dashboard";
+import Faq from "./components/faq";
 import { Routes, Route } from "react-router-dom";
 import Index from "./components/index";
+import ResetpassPage from "./components/resetpasspage";
 
 function App() {
   return (
@@ -16,6 +18,8 @@ function App() {
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/forgetpass" element={<Forgetpasspage />} />
       <Route path="/signin" element={<SignInPage />} />
+      <Route path="/faq" element={<Faq />} />
+      <Route path="/resetpass" element={<ResetpassPage />} />
     </Routes>
   );
 }

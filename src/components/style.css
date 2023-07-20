@@ -33,7 +33,21 @@
   opacity: 1;
   transition: opacity 1s ease;
 }
-
+.accordion-item{
+  background:#CDFFDB !important;
+}
+.accordion-button{
+  background: #18663f !important;
+}
+.accordion-button:focus {
+  box-shadow: none !important;
+}
+.accordion-button::after {
+  display: none !important;
+}
+.accordion-button:onclick .faq-icon{
+  transform: rotate(30deg);
+}
 @media screen and (max-width: 750px) {
 
   #smallsidebar, #sidebar{
