@@ -1,4 +1,4 @@
-import React from "react";
+import React,{useEffect,useState} from "react";
 import reseticon from "../assest/img/reseticon.svg";
 import faqicon from "../assest/img/faqicon.svg";
 import helpicon from "../assest/img/helpicon.svg";
@@ -8,6 +8,7 @@ import locationicon from "../assest/img/locationicon.svg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUndo } from "@fortawesome/free-solid-svg-icons";
 import "./style.css";
+import axios from "axios";
 
 const styles = {
   dpnone: {
@@ -16,6 +17,26 @@ const styles = {
 };
 
 function Sidebar({ children }) {
+  const [country, setcountry] = useState('USA')
+  const [state, setstate] = useState('Alaska')
+  useEffect( ()=>{
+
+    if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition( async (position)=>{
+        await axios.get(`https://us1.locationiq.com/v1/reverse?key=pk.53366cb9c6abb1eceb25965a37306fb8&lat=34.190053&lon=73.2374056&format=json`).then((res)=>{
+          // console.log(res.data)
+          setcountry(res.data.address.country)
+          setstate(res.data.address.state)
+        })
+        .catch((err)=>{
+          console.log(err)
+        })
+
+      })
+  }
+}
+  ,[])
+
   const handleHamburger = () => {
     if (document.getElementById("smallsidebar").classList.contains("d-none")) {
       document.getElementById("smallsidebar").classList.remove("d-none");
@@ -321,7 +342,7 @@ function Sidebar({ children }) {
         <div className=" d-flex mt-auto p-2 sidebar-menu">
           <img src={locationicon} />
           <p className="h5 text-light sidebar-text pt-2 px-3">
-            Alaska, USA
+            {state}, {country}
           </p>{" "}
           {/* update this line */}
         </div>
