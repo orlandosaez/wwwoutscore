@@ -34,7 +34,7 @@ const Faq = () => {
             <div className="" style={{ height: "100%" }}>
               <br />
               <div className="accordion" id="myAccordion">
-                <div className="accordion-item border-start-0 border-end-0 border-top-0">
+                <div className="accordion-item border-start-0 border-end-0 border-top-0" style={{borderColor:"#628975"}}>
                   <h2 className="accordion-header" id="headingOne">
                     <button
                       type="button"
@@ -71,7 +71,7 @@ const Faq = () => {
                     </div>
                   </div>
                 </div>
-                <div className="accordion-item border-start-0 border-end-0 border-top-0">
+                <div className="accordion-item border-start-0 border-end-0 border-top-0" style={{borderColor:"#628975"}}>
                   <h2 className="accordion-header" id="headingtwo">
                     <button
                       type="button"
@@ -108,27 +108,150 @@ const Faq = () => {
                     </div>
                   </div>
                 </div>
-                <div className="accordion-item">
-                  <h2 className="accordion-header" id="headingThree">
+                <div className="accordion-item border-start-0 border-end-0 border-top-0" style={{borderColor:"#628975"}}>
+                  <h2 className="accordion-header" id="headingthree">
                     <button
                       type="button"
-                      className="accordion-button collapsed"
+                      className="accordion-button collapsed text-white "
                       data-toggle="collapse"
-                      data-target="#collapseThree"
+                      data-target="#collapsethree"
                     >
-                      3Meet Liam: your digital agronomy collaborator?
+                        <div className="col-11">
+                      Meet Liam: your digital agronomy collaborator?
+                      </div>
+                      <div col-1>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="9"
+                        viewBox="0 0 16 9"
+                        fill="none"
+                      >
+                        <path className="faq-icon" d="M1 1L8 8L15 1" stroke="white" />
+                      </svg></div>
                     </button>
                   </h2>
                   <div
-                    id="collapseThree"
+                    id="collapsethree"
                     className="accordion-collapse collapse"
                     data-parent="#myAccordion"
                   >
-                    <div className="card-body">
+                    <div className="card-body p-4">
                       <p>
-                        CSS stands for Cascading Style Sheet. CSS allows you to
-                        specify various style properties for a given HTML
-                        element such as colors, backgrounds, fonts etc.{" "}
+                        HTML stands for HyperText Markup Language. HTML is the
+                        standard markup language for describing the structure of
+                        web pages.{" "}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="accordion-item border-start-0 border-end-0 border-top-0" style={{borderColor:"#628975"}}>
+                  <h2 className="accordion-header" id="headingfour">
+                    <button
+                      type="button"
+                      className="accordion-button collapsed text-white "
+                      data-toggle="collapse"
+                      data-target="#collapsefour"
+                    >
+                        <div className="col-11">
+                      Meet Liam: your digital agronomy collaborator?
+                      </div>
+                      <div col-1>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="9"
+                        viewBox="0 0 16 9"
+                        fill="none"
+                      >
+                        <path className="faq-icon" d="M1 1L8 8L15 1" stroke="white" />
+                      </svg></div>
+                    </button>
+                  </h2>
+                  <div
+                    id="collapsefour"
+                    className="accordion-collapse collapse"
+                    data-parent="#myAccordion"
+                  >
+                    <div className="card-body p-4">
+                      <p>
+                        HTML stands for HyperText Markup Language. HTML is the
+                        standard markup language for describing the structure of
+                        web pages.{" "}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="accordion-item border-start-0 border-end-0 border-top-0" style={{borderColor:"#628975"}}>
+                  <h2 className="accordion-header" id="headingfive">
+                    <button
+                      type="button"
+                      className="accordion-button collapsed text-white "
+                      data-toggle="collapse"
+                      data-target="#collapsefive"
+                    >
+                        <div className="col-11">
+                      Meet Liam: your digital agronomy collaborator?
+                      </div>
+                      <div col-1>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="9"
+                        viewBox="0 0 16 9"
+                        fill="none"
+                      >
+                        <path className="faq-icon" d="M1 1L8 8L15 1" stroke="white" />
+                      </svg></div>
+                    </button>
+                  </h2>
+                  <div
+                    id="collapsefive"
+                    className="accordion-collapse collapse"
+                    data-parent="#myAccordion"
+                  >
+                    <div className="card-body p-4">
+                      <p>
+                        HTML stands for HyperText Markup Language. HTML is the
+                        standard markup language for describing the structure of
+                        web pages.{" "}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="accordion-item border-start-0 border-end-0 border-top-0" style={{borderColor:"#628975"}}>
+                  <h2 className="accordion-header" id="headingsix">
+                    <button
+                      type="button"
+                      className="accordion-button collapsed text-white "
+                      data-toggle="collapse"
+                      data-target="#collapsesix"
+                    >
+                        <div className="col-11">
+                      Meet Liam: your digital agronomy collaborator?
+                      </div>
+                      <div col-1>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="9"
+                        viewBox="0 0 16 9"
+                        fill="none"
+                      >
+                        <path className="faq-icon" d="M1 1L8 8L15 1" stroke="white" />
+                      </svg></div>
+                    </button>
+                  </h2>
+                  <div
+                    id="collapsesix"
+                    className="accordion-collapse collapse"
+                    data-parent="#myAccordion"
+                  >
+                    <div className="card-body p-4">
+                      <p>
+                        HTML stands for HyperText Markup Language. HTML is the
+                        standard markup language for describing the structure of
+                        web pages.{" "}
                       </p>
                     </div>
                   </div>
