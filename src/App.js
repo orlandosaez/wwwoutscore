@@ -9,8 +9,18 @@ import Faq from "./components/faq";
 import { Routes, Route } from "react-router-dom";
 import Index from "./components/index";
 import ResetpassPage from "./components/resetpasspage";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { userActions } from "./components/Redux/userslice";
 
 function App() {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    setTimeout(() => {
+      dispatch(userActions.forgetUserInfo());
+    }, 3600000); 
+  }, []);
   return (
     <Routes>
       <Route path="/" element={<Index />} />

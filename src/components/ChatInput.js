@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaperPlane, faMicrophone } from "@fortawesome/free-solid-svg-icons";
 import axios from 'axios';
@@ -6,9 +6,17 @@ import FormData from 'form-data';
 import Button from './button';
 import { useSelector } from 'react-redux/es/hooks/useSelector';
 import { faSync } from '@fortawesome/free-solid-svg-icons';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { useNavigate } from 'react-router-dom';
 
 export default function ChatInput({chat,setchat}) {
-    const auth_token = useSelector((state) => state.user.auth_token);
+
+
+    const [auth_token,setauth_token] = useState(useSelector((state) => state.user.auth_token));
+    const [count, setCount] = useState(0);
+    const navigate = useNavigate();
+
     let data = new FormData();
     const [message, setMessage] = useState('');
     const [isLoading, setisLoading] = useState(false);
@@ -25,8 +33,18 @@ export default function ChatInput({chat,setchat}) {
     
 
     const handleSendMessage = async (e) => {
+
+
         console.log(message)
         e.preventDefault();
+        if(auth_token === null){
+            toast.error("Please Login First", {
+                position: toast.POSITION.TOP_RIGHT,
+                
+                });
+
+            return;
+        }
 
         setchat([...chat, { type:'req',message: message }]);
         setMessage('');
@@ -56,6 +74,7 @@ export default function ChatInput({chat,setchat}) {
         <form onSubmit={(e)=>{
             handleSendMessage(e);
         }}>
+        <ToastContainer />
             <div style={{ 
             border: '2px solid #e0e0e0',
             display: 'flex',
