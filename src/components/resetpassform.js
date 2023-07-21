@@ -4,32 +4,43 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import { toast, ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
+import { validatePassword, wrongPasswordMessage } from "./Validations/validation";
 
 const Resetpassform = () => {
   const { token } = useParams();
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    try {
-      const data = JSON.stringify({
-        password: e.target.password.value,
-        confirmPassword: e.target.confirmpassword.value,
+    if( validatePassword( e.target.password.value ) && validatePassword( e.target.confirmpassword.value )){
+      try {
+        const data = JSON.stringify({
+          password: e.target.password.value,
+          confirmPassword: e.target.confirmpassword.value,
+        });
+  
+        const config = {
+          method: 'post', // Use 'post' instead of 'get' as you are sending data
+          maxBodyLength: Infinity,
+          url: `http://www.outscore.com/api/reset-password?authentication_token=${token}`,
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          data: data,
+        };
+  
+        const response = await axios.request(config);
+        alert(JSON.stringify(response.data.Message));
+      } catch (error) {
+        console.log(error);
+      }
+
+    }
+    else{
+      toast.error(wrongPasswordMessage, {
+        position: toast.POSITION.TOP_RIGHT
       });
-
-      const config = {
-        method: 'post', // Use 'post' instead of 'get' as you are sending data
-        maxBodyLength: Infinity,
-        url: `http://www.outscore.com/api/reset-password?authentication_token=${token}`,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        data: data,
-      };
-
-      const response = await axios.request(config);
-      alert(JSON.stringify(response.data.Message));
-    } catch (error) {
-      console.log(error);
     }
   };
 
@@ -39,6 +50,7 @@ const Resetpassform = () => {
       className="border rounded-2 text-center py-5 bg-white  "
       style={style.signin}
     >
+      <ToastContainer />
       
       <br /><br />
       <h1 className="fw-bold" style={style.heading}>

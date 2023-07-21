@@ -6,6 +6,8 @@ import axios from "axios";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast,ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
+import { validateEmail, wrongEmailMessage  } from "./Validations/validation";
 const Forgetpassform = () => {
   const navigate = useNavigate();
   const auth_token = useSelector((state) => state.user.auth_token);
@@ -14,38 +16,45 @@ const Forgetpassform = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     
-    try {
-      const data = JSON.stringify({
-        mail: event.target.email.value,
-      });
-
-      const config = {
-        method: 'post', // Use 'post' instead of 'get' as you are sending data
-        maxBodyLength: Infinity,
-        url: 'http://www.outscore.com/api/forget-password',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization:
-            `Bearer ${auth_token}`,
-        },
-        data: data,
-      };
-
-       await axios.request(config).
-       then((response) => {
-        // console.log(response.data);
-      //   toast.success('Success Notification !', {
-      //     position: toast.POSITION.TOP_RIGHT
-
-      // });
-        navigate("/signin");
-      })
-      .catch((error) => {
+    if(validateEmail(event.target.email.value)){
+      try {
+        const data = JSON.stringify({
+          mail: event.target.email.value,
+        });
+  
+        const config = {
+          method: 'post', // Use 'post' instead of 'get' as you are sending data
+          maxBodyLength: Infinity,
+          url: 'http://www.outscore.com/api/forget-password',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization:
+              `Bearer ${auth_token}`,
+          },
+          data: data,
+        };
+  
+         await axios.request(config).
+         then((response) => {
+          // console.log(response.data);
+        //   toast.success('Success Notification !', {
+        //     position: toast.POSITION.TOP_RIGHT
+  
+        // });
+          navigate("/signin");
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+  
+      } catch (error) {
         console.log(error);
+      }
+    }
+    else{
+      toast.error(wrongEmailMessage, {
+        position: toast.POSITION.TOP_RIGHT
       });
-
-    } catch (error) {
-      console.log(error);
     }
   };
 
