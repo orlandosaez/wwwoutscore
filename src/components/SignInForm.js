@@ -7,6 +7,9 @@ import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { userActions } from "./Redux/userslice";
 import axios from "axios";
+import { validateEmail, validatePassword, wrongEmailMessage, wrongPasswordMessage } from "./Validations/validation";
+import { toast, ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
 
 const SignInForm = () => {
 
@@ -18,29 +21,47 @@ const SignInForm = () => {
   // Handle form submission
     event.preventDefault();
 
-    const data = JSON.stringify({
-      email: event.target.email.value,
-      password: event.target.password.value,
-    });
+    // console.log(validateEmail( event.target.email.value ));
 
-    const config = {
-      method: 'post', // Use 'post' for login requests
-      maxBodyLength: Infinity,
-      url: 'http://www.outscore.com/api/login',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      data: data,
-    };
+    if(validateEmail( event.target.email.value ) && validatePassword( event.target.password.value )){
 
-    try {
-      const response = await axios.request(config);
-      console.log(JSON.stringify(response.data.auth_token));
-      dispatch(userActions.setAuthToken(response.data.auth_token));
-      window.location.href= "/dashboard";
-    } catch (error) {
-      console.log(error);
-    }
+      const data = JSON.stringify({
+        email: event.target.email.value,
+        password: event.target.password.value,
+      });
+  
+      const config = {
+        method: 'post', // Use 'post' for login requests
+        maxBodyLength: Infinity,
+        url: 'http://www.outscore.com/api/login',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        data: data,
+      };
+  
+      try {
+        const response = await axios.request(config);
+        console.log(JSON.stringify(response.data.auth_token));
+        dispatch(userActions.setAuthToken(response.data.auth_token));
+        window.location.href= "/dashboard";
+      } catch (error) {
+        console.log(error);
+      }
+
+      }
+      else if(!validateEmail( event.target.email.value ) ){
+        toast.error(wrongEmailMessage, {
+          position: toast.POSITION.TOP_RIGHT
+        });
+      }
+
+      else{
+        toast.error(wrongPasswordMessage, {
+          position: toast.POSITION.TOP_RIGHT
+        });
+      }
+    
   };
 
   return (
@@ -49,6 +70,7 @@ const SignInForm = () => {
       className="border rounded-2 text-center py-5 bg-white  "
       style={style.signin}
     >
+      <ToastContainer />
       <h1 className="fw-bold" style={style.heading}>
         Sign In
       </h1>

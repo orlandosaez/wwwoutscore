@@ -265,7 +265,6 @@ export default function Chat() {
               className={`btn ${
                 disliked ? "btn-primary" : "btn-outline-danger"
               }`}
-              id="dislike"
               style={{
                 borderColor: "#168356",
                 backgroundColor: "transparent",

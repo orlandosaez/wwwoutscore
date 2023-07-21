@@ -2,12 +2,55 @@ import React from "react";
 import { style } from "../js/style";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
-const forgetpassform = () => {
+import axios from "axios";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { toast,ToastContainer } from "react-toastify";
+const Forgetpassform = () => {
+  const navigate = useNavigate();
+  const auth_token = useSelector((state) => state.user.auth_token);
+
   // Handle form submission
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    // Implement your sign-in logic here
+    
+    try {
+      const data = JSON.stringify({
+        mail: event.target.email.value,
+      });
+
+      const config = {
+        method: 'post', // Use 'post' instead of 'get' as you are sending data
+        maxBodyLength: Infinity,
+        url: 'http://www.outscore.com/api/forget-password',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization:
+            `Bearer ${auth_token}`,
+        },
+        data: data,
+      };
+
+       await axios.request(config).
+       then((response) => {
+        // console.log(response.data);
+      //   toast.success('Success Notification !', {
+      //     position: toast.POSITION.TOP_RIGHT
+
+      // });
+        navigate("/signin");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+
+    } catch (error) {
+      console.log(error);
+    }
   };
+
+
+
 
   return (
     <form
@@ -15,7 +58,7 @@ const forgetpassform = () => {
       className="border rounded-2 text-center py-5 bg-white  "
       style={style.signin}
     >
-      
+      <ToastContainer />
       <br /><br />
       <h1 className="fw-bold" style={style.heading}>
       Forget Password
@@ -49,4 +92,4 @@ const forgetpassform = () => {
   );
 };
 
-export default forgetpassform;
+export default Forgetpassform;

@@ -5,6 +5,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { validateEmail, validatePassword, wrongEmailMessage, wrongPasswordMessage } from "./Validations/validation";
+import { toast, ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
+
 
 const SignupForm = () => {
 
@@ -38,9 +42,11 @@ const SignupForm = () => {
     event.preventDefault();
 
     console.log(event.target.confirmpassword.value);
-
+if(validateEmail( event.target.email.value ) && validatePassword( event.target.password.value ) && validatePassword( event.target.confirmpassword.value )){
     if(event.target.password.value!==event.target.confirmpassword.value){
-      alert("Password not matched")
+      toast.error("Password and Confirm Password does not match", {
+        position: toast.POSITION.TOP_RIGHT
+      });
       return
     }
     else{
@@ -73,6 +79,19 @@ const SignupForm = () => {
       }
   
     }
+  }
+  else if (!validateEmail( event.target.email.value )){
+    toast.error(wrongEmailMessage, {
+      position: toast.POSITION.TOP_RIGHT
+    });
+
+  }
+  else if(!validatePassword( event.target.password.value ) || !validatePassword( event.target.confirmpassword.value )){
+    toast.error(wrongPasswordMessage, {
+      position: toast.POSITION.TOP_RIGHT
+    });
+  }
+
     // Implement your sign-in logic here
     // window.location.href = "/index";
   };
@@ -83,6 +102,7 @@ const SignupForm = () => {
       className="border rounded-2 text-center py-4 bg-white  "
       style={style.signin}
     >
+      <ToastContainer />
       <h2 className="fw-bold" style={style.heading}>
         Sign Up
       </h2>

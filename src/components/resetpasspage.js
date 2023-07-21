@@ -1,11 +1,16 @@
-import React from "react";
+import React,{useEffect} from "react";
 // import "./SignInPage.css"; // Import the CSS file for styling
 import loginimg from "../assest/img/Login.png";
 import Resetpassform from "./resetpassform";
 import { style } from "../js/style";
-
+import { useParams } from "react-router-dom";
 
 const ResetpassPage = () => {
+  const { token } = useParams();
+  useEffect(() => {
+    console.log(token);
+  }, [token]);
+  
   return (
     <div
       className="sign-in-page row align-items-center"

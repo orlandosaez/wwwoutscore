@@ -19,7 +19,7 @@ function App() {
       <Route path="/forgetpass" element={<Forgetpasspage />} />
       <Route path="/signin" element={<SignInPage />} />
       <Route path="/faq" element={<Faq />} />
-      <Route path="/resetpass" element={<ResetpassPage />} />
+      <Route path="/reset-password/:token" element={<ResetpassPage />} />
     </Routes>
   );
 }

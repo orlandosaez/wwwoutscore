@@ -1,11 +1,35 @@
-
- import React from "react";
+import React from "react";
 import IndexHeader from "./indexHeader";
 import IndexFooter from "./indexFooter";
 import { style } from "../js/style";
 import AnimatedText from "./animated";
 import { Link } from "react-router-dom";
-const index = () => {
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
+const Index = () => {
+  const user = useSelector((state) => state.user);
+  const navigate = useNavigate();
+
+  const checkifLoggedIn = () => {
+    //check if auth_token is present
+    if (user) {
+      //if present redirect to dashboard
+      console.log("logged in")
+      // window.location.href = "/dashboard";
+
+      navigate("/dashboard");
+    } else {
+      //if not present redirect to signin
+      console.log("not logged in")
+      // window.location.href = "/signin
+      navigate("/signin");
+    }
+
+
+  }
+
+
   return (
     <div className=" dashboard " style={{ 
       background: "#168356",
@@ -49,11 +73,11 @@ const index = () => {
               <br />
               <div className="d-flex flex-row-reverse bd-highlight">
                 <div className="px-2 bd-highlight">
-                  <Link to="/signin">
-                    <button type="btn" className="btn  px-4 text-white border">
+                  {/* <Link to="/signin"> */}
+                    <button onClick={()=>checkifLoggedIn()} type="btn" className="btn  px-4 text-white border">
                       Login
                     </button>
-                  </Link>
+                  {/* </Link> */}
                 </div>
                 <div className="px-2 bd-highlight">
                   <Link to="/faq">
@@ -79,4 +103,4 @@ const index = () => {
   );
 };
 
-export default index;
+export default Index;
