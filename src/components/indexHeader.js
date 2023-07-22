@@ -10,7 +10,7 @@ const IndexHeader = () => {
 
   const checkifLoggedIn = () => {
     //check if auth_token is present
-    if (user) {
+    if (user.auth_token !== null) {
       //if present redirect to dashboard
       console.log("logged in")
       // window.location.href = "/dashboard";
