@@ -5,6 +5,29 @@ import Footer from "./footer";
 import Chat from "./Chat";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
+
+export function logout(auth_token) {
+  const config = {
+    method: 'post',
+    maxBodyLength: Infinity,
+    url: 'http://www.outscore.com/api/logout',
+    headers: {
+      Authorization:
+        `Bearer ${auth_token}`,
+    },
+  };
+
+  axios
+    .request(config)
+    .then((response) => {
+      console.log(JSON.stringify(response.data));
+      window.location.href = "/signin";
+    })
+    .catch((error) => {
+      console.log(error);
+    });
+}
 export default function Dashboard(){
   const user = useSelector((state) => state.user);
   const navigate = useNavigate();
@@ -23,10 +46,12 @@ export default function Dashboard(){
         <Sidebar
         chat={chat}
         setchat={setchat}
-        
+
          >
         <div className="dashboard">
-          <Header />
+          <Header
+          setchat={setchat}
+           />
           <div className="container-fluid">
             <div className="row">
               <Chat 

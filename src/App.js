@@ -19,11 +19,7 @@ function App() {
   const dispatch = useDispatch();
   const auth_token = useSelector((state) => state.user.auth_token);
 
-  useEffect(() => {
-    setTimeout(() => {
-      dispatch(userActions.forgetUserInfo());
-    }, 3600000); 
-  }, []);
+ 
   return (
     <Routes>
       <Route path="/" element={<Index />} />
