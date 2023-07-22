@@ -10,19 +10,15 @@ import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useNavigate } from 'react-router-dom';
 
-export default function ChatInput({chat,setchat}) {
+export default function ChatInput({chat,setchat,setisLoading,isLoading}) {
 
-    useEffect(()=>{
-        console.log(setchat)
-    },[])
+    
 
     const [auth_token,setauth_token] = useState(useSelector((state) => state.user.auth_token));
-    const [count, setCount] = useState(0);
     const navigate = useNavigate();
 
     let data = new FormData();
     const [message, setMessage] = useState('');
-    const [isLoading, setisLoading] = useState(false);
     data.append('question', message);
     let config = {
         method: 'post',

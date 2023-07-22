@@ -16,8 +16,6 @@ import { useSelector } from "react-redux";
 
 
 function App() {
-  const dispatch = useDispatch();
-  const auth_token = useSelector((state) => state.user.auth_token);
 
  
   return (

@@ -8,21 +8,87 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faThumbsUp, faThumbsDown } from "@fortawesome/free-solid-svg-icons";
 import { useSelector } from "react-redux/es/hooks/useSelector";
 import axios from "axios";
+import { ToastContainer,toast } from "react-toastify";
+import FormData from "form-data";
+// import { useEffect } from "react";
 
 export default function Chat({chat,setchat}) {
+  const auth_token = useSelector((state) => state.user.auth_token);
     //for like and deslike button
     const [liked, setLiked] = useState(false);
     const [disliked, setDisliked] = useState(false);
     const [whatcanidosec, setWhatcanidosec] = useState(false);
     const [howcanwetalk, setHowcanwetalk] = useState(false);
+    const [message, setMessage] = useState('');
     
       //for checkbox button
     const [isIrrelevant, setIsIrrelevant] = useState(false);
     const [isNotFactual, setIsNotFactual] = useState(false);
+    
+    const [isLoading, setisLoading] = useState(false);
 
-    const data = useSelector(
-      (state) => state.user
-    );
+    let data = new FormData();
+
+
+    useEffect(()=>{
+      var div = document.getElementById('yoyo');
+      
+      
+      div.scrollTop = div.scrollHeight;
+      console.log(div.scrollHeight)
+    },[isLoading])
+    
+   
+  
+    
+
+    const handleSendMessage = async (e) => {
+
+        e.preventDefault();
+        // console.log(e.target.textContent)
+        setMessage(e.target.textContent);
+        data.append('question', e.target.textContent);
+        console.log(data)
+
+        let config = {
+          method: 'post',
+          maxBodyLength: Infinity,
+          url: 'http://www.outscore.com/api/agronomyBot',
+          headers: { 
+            'Authorization': `Bearer ${auth_token}`, 
+          },
+          data : data
+        };
+
+        if(auth_token === null){
+            toast.error("Please Login First", {
+                position: toast.POSITION.TOP_RIGHT,
+                
+                });
+
+            return;
+        }
+
+        setchat([...chat, { type:'req',message: e.target.textContent }]);
+        setMessage('');
+        setisLoading(true);
+        await 
+        axios.request(config)
+        .then((response) => {
+            console.log(JSON.stringify(response.data.responce));
+            setchat((prevChat) => [...prevChat, { type: 'res', message: response.data.responce }]);
+          })
+          
+        .catch((error) => {
+          console.log(error);
+        }).finally(()=>{
+            setisLoading(false);
+        });
+        
+    };
+
+
+
   useEffect(()=>{
 
   },[whatcanidosec,howcanwetalk]);
@@ -82,7 +148,7 @@ export default function Chat({chat,setchat}) {
 
   return (
     <>
-    <div className="overflow-auto d-flex flex-column bd-hightlight"  id="yoyo" style={{height:"78vh"}}>
+    <div className="overflow-auto d-flex flex-column bd-hightlight scrolledToBottom"  id="yoyo" style={{height:"78vh"}}>
       
       <div className="container-fluid">
       <Button
@@ -137,9 +203,17 @@ export default function Chat({chat,setchat}) {
               I'm LIAM, Here is how we can talk You can try:
               
               <div>
-                <p style={{ color:'#168356' }}>Why should I get the new Starfile 7000 tractor?</p>
-                <p style={{ color:'#168356' }}>How much non-residual herbicide will I save using see and spray technology?</p>
-                <p style={{ color:'#168356' }}>Should I upgrade my case combine to an axial-flow 250 series?</p>
+                <p style={{ color:'#168356' }} onClick={(e)=>{
+                  handleSendMessage(e);
+                }}>Why should I get the new Starfile 7000 tractor?</p>
+                <p style={{ color:'#168356' }} onClick={(e)=>{
+                  setMessage('How much non-residual herbicide will I save using see and spray technology?');
+                  handleSendMessage(e);
+                }}>How much non-residual herbicide will I save using see and spray technology?</p>
+                <p style={{ color:'#168356' }} onClick={(e)=>{
+                  setMessage('Should I upgrade my case combine to an axial-flow 250 series?');
+                  handleSendMessage(e);
+                }}>Should I upgrade my case combine to an axial-flow 250 series?</p>
               </div>
             </p>
             <br/>
@@ -384,6 +458,9 @@ export default function Chat({chat,setchat}) {
     <ChatInput 
       chat = {chat}
       setchat={setchat}
+      setisLoading={setisLoading}
+      isLoading={isLoading}
+
     />
     <p
       style={{
