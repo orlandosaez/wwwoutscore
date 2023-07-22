@@ -1,8 +1,21 @@
-import React from "react";
+import React,{useEffect} from "react";
 import loginimg from "../assest/img/Login.png";
 import SignupForm from "./signupform";
 import { style } from "../js/style";
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+
 const SignupPage = () => {
+  const user = useSelector((state) => state.user);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if(user.auth_token !== null){
+      navigate("/dashboard");
+    }
+
+
+  }, []);
   return (
     <div
       className="sign-in-page row align-items-center"

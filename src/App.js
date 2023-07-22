@@ -6,15 +6,18 @@ import Forgetpasspage from "./components/forgetpasspage";
 import SignInPage from "./components/SignInPage";
 import Dashboard from "./components/dashboard";
 import Faq from "./components/faq";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useNavigate } from "react-router-dom";
 import Index from "./components/index";
 import ResetpassPage from "./components/resetpasspage";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { userActions } from "./components/Redux/userslice";
+import { useSelector } from "react-redux";
+
 
 function App() {
   const dispatch = useDispatch();
+  const auth_token = useSelector((state) => state.user.auth_token);
 
   useEffect(() => {
     setTimeout(() => {
