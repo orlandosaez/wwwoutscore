@@ -69,6 +69,11 @@ p{
   /* background-color: #00FF96; */
 }
 
+.scrolledToBottom{
+  display: flex;
+  flex-direction: column-reverse;
+}
+
 @media screen and (max-width: 750px) {
   
   body{

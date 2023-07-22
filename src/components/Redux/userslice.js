@@ -14,6 +14,9 @@ const userSlice = createSlice({
     setAuthToken(state, action) {
       state.auth_token = action.payload;
     },
+    setChat(state, action) {
+      state.chat = action.payload;
+    },
     forgetUserInfo(state, action) {
       state.userInfo = [];
       state.auth_token = null;

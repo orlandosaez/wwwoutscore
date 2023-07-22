@@ -9,15 +9,13 @@ import { faThumbsUp, faThumbsDown } from "@fortawesome/free-solid-svg-icons";
 import { useSelector } from "react-redux/es/hooks/useSelector";
 import axios from "axios";
 
-export default function Chat() {
+export default function Chat({chat,setchat}) {
     //for like and deslike button
     const [liked, setLiked] = useState(false);
     const [disliked, setDisliked] = useState(false);
     const [whatcanidosec, setWhatcanidosec] = useState(false);
     const [howcanwetalk, setHowcanwetalk] = useState(false);
-    const [chat, setchat] = useState([
-      
-  ]);
+    
       //for checkbox button
     const [isIrrelevant, setIsIrrelevant] = useState(false);
     const [isNotFactual, setIsNotFactual] = useState(false);

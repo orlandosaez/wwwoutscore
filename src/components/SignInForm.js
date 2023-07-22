@@ -44,6 +44,7 @@ const SignInForm = () => {
         const response = await axios.request(config);
         console.log(JSON.stringify(response.data.auth_token));
         dispatch(userActions.setAuthToken(response.data.auth_token));
+        dispatch(userActions.setChat([]));
         window.location.href= "/dashboard";
       } catch (error) {
         console.log(error);

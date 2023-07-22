@@ -8,6 +8,7 @@ import locationicon from "../assest/img/locationicon.svg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUndo } from "@fortawesome/free-solid-svg-icons";
 import "./style.css";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const styles = {
@@ -16,10 +17,12 @@ const styles = {
   },
 };
 
-function Sidebar({ children }) {
+function Sidebar({ children,chat,setchat }) {
+  const navigate = useNavigate();
   const [country, setcountry] = useState('USA')
   const [state, setstate] = useState('Alaska')
   useEffect( ()=>{
+    console.log(chat)
 
     if(navigator.geolocation){
       navigator.geolocation.getCurrentPosition( async (position)=>{
@@ -84,7 +87,9 @@ function Sidebar({ children }) {
 
         <div className=" my-3">
           <ul>
-            <li className="d-flex sidebar-menu py-3 ">
+            <li onClick={()=>{
+              setchat([])
+            }} className="d-flex sidebar-menu py-3 ">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="25"
@@ -106,7 +111,9 @@ function Sidebar({ children }) {
                 </defs>
               </svg>
             </li>
-            <li className="d-flex sidebar-menu py-3">
+            <li onClick={()=>{
+              navigate("/faq")
+            }} className="d-flex sidebar-menu py-3">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="26"
@@ -233,7 +240,9 @@ function Sidebar({ children }) {
 
         <div className="my-3">
           <ul>
-            <li className="d-flex sidebar-menu py-2">
+            <li onClick={()=>{
+              setchat([])
+            }} className="d-flex sidebar-menu py-2">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="25"
@@ -256,7 +265,9 @@ function Sidebar({ children }) {
               </svg>
               <p className="px-3 h5 text-light sidebar-text">Reset Chat</p>
             </li>
-            <li className="d-flex sidebar-menu py-2">
+            <li onClick={()=>{
+              navigate("/faq")
+            }} className="d-flex sidebar-menu py-2">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="26"

@@ -12,6 +12,9 @@ import { useNavigate } from 'react-router-dom';
 
 export default function ChatInput({chat,setchat}) {
 
+    useEffect(()=>{
+        console.log(setchat)
+    },[])
 
     const [auth_token,setauth_token] = useState(useSelector((state) => state.user.auth_token));
     const [count, setCount] = useState(0);

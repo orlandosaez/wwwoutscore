@@ -1,4 +1,4 @@
-import React,{useEffect} from "react";
+import React,{useEffect, useState} from "react";
 import Header from "./header";
 import Sidebar from './sidebar';
 import Footer from "./footer";
@@ -8,6 +8,9 @@ import { useNavigate } from "react-router-dom";
 export default function Dashboard(){
   const user = useSelector((state) => state.user);
   const navigate = useNavigate();
+  const [chat, setchat] = useState([
+      
+  ]);
 
   useEffect(() => {
     if(user.auth_token === null){
@@ -17,12 +20,19 @@ export default function Dashboard(){
   }, []);
     return(
       <div className="container-fluid">
-        <Sidebar >
+        <Sidebar
+        chat={chat}
+        setchat={setchat}
+        
+         >
         <div className="dashboard">
           <Header />
           <div className="container-fluid">
             <div className="row">
-              <Chat/>
+              <Chat 
+              chat={chat}
+              setchat={setchat}
+              />
             </div>
           </div>
           <Footer />
