@@ -46,7 +46,9 @@ export default function PageTopNav({setchat}) {
       </div>
        <div className='col d-flex justify-content-end'>
        <Dropdown>
-      <Dropdown.Toggle variant="success" id="dropdown-basic">
+      <Dropdown.Toggle style={{ 
+        backgroundColor: '#168356',
+       }} variant="success" id="dropdown-basic">
         <img src={avatar} alt='avatar' className=''/>
       </Dropdown.Toggle>
 

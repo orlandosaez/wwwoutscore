@@ -41,6 +41,22 @@ const SignupForm = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    if(city === ''){
+      setcity(event.target.city.value)
+    }
+    if(country === ''){
+      setcountry(event.target.country.value)
+    }
+    if(state === ''){
+      setstate(event.target.state.value)
+    }
+
+    
+    console.log(city);
+    console.log(country);
+    console.log(state);
+
+
     console.log(event.target.confirmpassword.value);
 if(validateEmail( event.target.email.value ) && validatePassword( event.target.password.value ) && validatePassword( event.target.confirmpassword.value )){
     if(event.target.password.value!==event.target.confirmpassword.value){
@@ -53,9 +69,9 @@ if(validateEmail( event.target.email.value ) && validatePassword( event.target.p
       const data = JSON.stringify({
         email: event.target.email.value,
         password: event.target.password.value,
-        city:city,
-        country:country,
-        state:state
+        city:city==='' ? event.target.city.value : city,
+        country:country ==='' ? event.target.country.value : country,
+        state:state===''? event.target.state.value : state,
 
       });
   
@@ -68,6 +84,8 @@ if(validateEmail( event.target.email.value ) && validatePassword( event.target.p
         },
         data: data,
       };
+
+      console.log(data)
   
       try {
         const response = await axios.request(config);
@@ -153,6 +171,59 @@ if(validateEmail( event.target.email.value ) && validatePassword( event.target.p
             name="confirmpassword"
             required
           />
+        </div>
+      </div>
+
+
+      <div className="mb-1 col-10 mx-auto">
+        <div className="input-group mb-3">
+          <span className="input-group-text">
+            {" "}
+            {/* <FontAwesomeIcon icon={faLock} /> */}
+          </span>
+          <input
+            type="text"
+            className="form-control p-3"
+            placeholder="Enter Country"
+            id="country"
+            
+          />
+          
+        </div>
+      </div>
+
+      <div className="mb-1 col-10 mx-auto">
+        <div className="input-group mb-3">
+          <span className="input-group-text">
+            {" "}
+            {/* <FontAwesomeIcon icon={faLock} /> */}
+          </span>
+          <input
+            type="text"
+            className="form-control p-3"
+            placeholder="Enter State"
+            id="state"
+            
+          />
+          
+        </div>
+      </div>
+
+
+      <div className="mb-1 col-10 mx-auto">
+        <div className="input-group mb-3">
+          <span className="input-group-text">
+            {" "}
+            {/* <FontAwesomeIcon icon={faLock} /> */}
+          </span>
+          <input
+            type="text"
+            className="form-control p-3"
+            placeholder="Enter City"
+            id="city"
+            
+          />
+          
         </div>
       </div>
       <div className="mb-3 col-10 text-end mx-auto">

@@ -10,9 +10,15 @@ import { useSelector } from "react-redux/es/hooks/useSelector";
 import axios from "axios";
 import { ToastContainer,toast } from "react-toastify";
 import FormData from "form-data";
-// import { useEffect } from "react";
+import FeedbackForm from "./FeedbackForm";
 
 export default function Chat({chat,setchat}) {
+
+  const handleFeedback = (e) => {
+    e.preventDefault();
+    console.log(e.target[0].checked);
+  }
+
   const auth_token = useSelector((state) => state.user.auth_token);
     //for like and deslike button
     const [liked, setLiked] = useState(false);
@@ -32,10 +38,7 @@ export default function Chat({chat,setchat}) {
 
     useEffect(()=>{
       var div = document.getElementById('yoyo');
-      
-      
       div.scrollTop = div.scrollHeight;
-      console.log(div.scrollHeight)
     },[isLoading])
     
    
@@ -349,89 +352,9 @@ export default function Chat({chat,setchat}) {
           </div>
         </div>
 
-        <div
-          className={'mx-4 py-3 rounded my-3 d-none'}
-          id={`dislike-form-${index}`}
-          style={{ backgroundColor: "#E5F7EA" }}
-        >
-          <h4
-            className="px-5"
-            style={{
-              color: "#168356",
-            }}
-          >
-            What’s wrong with my answer?
-          </h4>
-          <Form className="px-4">
-            <div className="form-check form-check-inline">
-              <input
-                className="form-check-input"
-                type="checkbox"
-                id="irrelevantCheckbox"
-                checked={isIrrelevant}
-                onChange={handleIrrelevantChange}
-                style={{ display: "none" }}
-              />
-              <label
-                className={`form-check-label btn ${
-                  isIrrelevant ? "btn-primary active" : "btn-light"
-                }`}
-                htmlFor="irrelevantCheckbox"
-                style={{
-                  backgroundColor: isIrrelevant ? "#168356" : "transparent",
-                  borderColor: "#168356",
-                  color: isIrrelevant ? "#fff" : "#168356",
-                  borderRadius: "20px",
-                  padding: "5px 35px",
-                }}
-              >
-                Irrelevant
-              </label>
-            </div>
-
-            <div className="form-check form-check-inline">
-              <input
-                className="form-check-input"
-                type="checkbox"
-                id="notFactualCheckbox"
-                checked={isNotFactual}
-                onChange={handleNotFactualChange}
-                style={{ display: "none" }}
-              />
-              <label
-                className={`form-check-label btn ${
-                  isNotFactual ? "btn-primary active" : "btn-light"
-                }`}
-                htmlFor="notFactualCheckbox"
-                style={{
-                  backgroundColor: isNotFactual ? "#168356" : "transparent",
-                  borderColor: "#168356",
-                  color: isNotFactual ? "#fff" : "#168356",
-                  borderRadius: "20px",
-                  padding: "5px 35px",
-                }}
-              >
-                Not Factual
-              </label>
-            </div>
-
-            <div className="mt-3 col-7 mx-4">
-              <input
-                type="text"
-                id="otherInput"
-                className="form-control"
-                placeholder="Provide Additional Feedback"
-                style={{
-                  borderRadius: "10px",
-                  padding: "15px 30px",
-                  backgroundColor: "transparent",
-                  color: "#168356",
-                  borderColor: "#168356",
-                }}
-              />
-            </div>
-          </Form>
-        </div>
+        <FeedbackForm index={index} 
+        chat={ chat }
+          />
               </>
             )
           }
