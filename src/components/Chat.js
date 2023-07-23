@@ -52,7 +52,7 @@ export default function Chat({chat,setchat}) {
         let config = {
           method: 'post',
           maxBodyLength: Infinity,
-          url: 'http://www.outscore.com/api/agronomyBot',
+          url: 'https://www.outscore.com/api/agronomyBot',
           headers: { 
             'Authorization': `Bearer ${auth_token}`, 
           },

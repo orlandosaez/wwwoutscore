@@ -11,7 +11,7 @@ export function logout(auth_token) {
   const config = {
     method: 'post',
     maxBodyLength: Infinity,
-    url: 'http://www.outscore.com/api/logout',
+    url: 'https://www.outscore.com/api/logout',
     headers: {
       Authorization:
         `Bearer ${auth_token}`,

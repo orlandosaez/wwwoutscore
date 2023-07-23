@@ -42,7 +42,7 @@ let data = JSON.stringify({
 let config = {
   method: 'post',
   maxBodyLength: Infinity,
-  url: 'http://www.outscore.com/api/update-user',
+  url: 'https://www.outscore.com/api/update-user',
   headers: { 
     'Content-Type': 'application/json', 
     'Authorization': `Bearer ${auth_token}`,
@@ -68,7 +68,7 @@ await axios.request(config)
     let config = {
       method: 'post',
       maxBodyLength: Infinity,
-      url: 'http://www.outscore.com/api/get-user',
+      url: 'https://www.outscore.com/api/get-user',
       headers: { 
         'Authorization': `Bearer ${auth_token}`
       },

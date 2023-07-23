@@ -23,7 +23,7 @@ const Resetpassform = () => {
         const config = {
           method: 'post', // Use 'post' instead of 'get' as you are sending data
           maxBodyLength: Infinity,
-          url: `http://www.outscore.com/api/reset-password?authentication_token=${token}`,
+          url: `https://www.outscore.com/api/reset-password?authentication_token=${token}`,
           headers: {
             'Content-Type': 'application/json',
           },

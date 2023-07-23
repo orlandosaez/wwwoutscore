@@ -78,7 +78,7 @@ if(validateEmail( event.target.email.value ) && validatePassword( event.target.p
       const config = {
         method: 'post', // Use 'post' for login requests
         maxBodyLength: Infinity,
-        url: 'http://www.outscore.com/api/signup',
+        url: 'https://www.outscore.com/api/signup',
         headers: {
           'Content-Type': 'application/json',
         },

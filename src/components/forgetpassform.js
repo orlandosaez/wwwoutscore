@@ -25,7 +25,7 @@ const Forgetpassform = () => {
         const config = {
           method: 'post', // Use 'post' instead of 'get' as you are sending data
           maxBodyLength: Infinity,
-          url: 'http://www.outscore.com/api/forget-password',
+          url: 'https://www.outscore.com/api/forget-password',
           headers: {
             'Content-Type': 'application/json',
             Authorization:

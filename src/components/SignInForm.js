@@ -33,7 +33,7 @@ const SignInForm = () => {
       const config = {
         method: 'post', // Use 'post' for login requests
         maxBodyLength: Infinity,
-        url: 'http://www.outscore.com/api/login',
+        url: 'https://www.outscore.com/api/login',
         headers: {
           'Content-Type': 'application/json',
         },
