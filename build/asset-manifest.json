@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.cb6f4992.css",
-    "main.js": "/static/js/main.4c466375.js",
+    "main.css": "/static/css/main.959b3f75.css",
+    "main.js": "/static/js/main.67d08f66.js",
     "static/js/787.7fc4e965.chunk.js": "/static/js/787.7fc4e965.chunk.js",
     "static/media/Login.png": "/static/media/Login.e5e2e7a4d4714605db79.png",
     "static/media/Forget Password.png": "/static/media/Forget Password.ae2804af731f845ffbf7.png",
@@ -11,12 +11,12 @@
     "static/media/locationicon.svg": "/static/media/locationicon.326ba372cd72c1515198490c94f54d48.svg",
     "index.html": "/index.html",
     "static/media/hamburger.svg": "/static/media/hamburger.a6cd4e5123a48bbafb45653e177a7d41.svg",
-    "main.cb6f4992.css.map": "/static/css/main.cb6f4992.css.map",
-    "main.4c466375.js.map": "/static/js/main.4c466375.js.map",
+    "main.959b3f75.css.map": "/static/css/main.959b3f75.css.map",
+    "main.67d08f66.js.map": "/static/js/main.67d08f66.js.map",
     "787.7fc4e965.chunk.js.map": "/static/js/787.7fc4e965.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.cb6f4992.css",
-    "static/js/main.4c466375.js"
+    "static/css/main.959b3f75.css",
+    "static/js/main.67d08f66.js"
   ]
 }

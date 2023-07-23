@@ -55,7 +55,7 @@ export default function PageTopNav({setchat}) {
       <Dropdown.Menu style={{ 
         // backgroundColor: '#168356',
        }} >
-        <Dropdown.Item href="#/action-2" >View Profile</Dropdown.Item>
+        {/* <Dropdown.Item href="#/action-2" >View Profile</Dropdown.Item> */}
         <Dropdown.Item onClick={()=>{
           logout(auth_token);
           dispatch(userActions.forgetUserInfo());

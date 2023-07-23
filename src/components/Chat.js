@@ -14,10 +14,6 @@ import FeedbackForm from "./FeedbackForm";
 
 export default function Chat({chat,setchat}) {
 
-  const handleFeedback = (e) => {
-    e.preventDefault();
-    console.log(e.target[0].checked);
-  }
 
   const auth_token = useSelector((state) => state.user.auth_token);
     //for like and deslike button
@@ -99,7 +95,7 @@ export default function Chat({chat,setchat}) {
   const handleLike = (e, id) => {
     // write rest of the writing logic here
   
-    console.log(e.currentTarget.style.backgroundColor);
+    console.log(e.target.parentNode);
     document.getElementById(id).classList.add('d-none');
   
     // Get the computed background color
@@ -113,8 +109,19 @@ export default function Chat({chat,setchat}) {
       console.log('else');
       e.currentTarget.style.backgroundColor = "#168356";
       e.currentTarget.style.color = '#fff';
+      toast.error("This functionality is yet to be implemented", {
+
+        position: toast.POSITION.TOP_RIGHT,
+        autoClose: 2000,
+        hideProgressBar: true,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        });
     }
   
+    
     setLiked(true);
     setDisliked(false);
   };
