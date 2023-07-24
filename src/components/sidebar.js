@@ -402,6 +402,7 @@ await axios.request(config)
           <img src={locationicon} />
           <p className="h5 text-light sidebar-text pt-2 px-3">
             {state}, {country}
+          
           </p>{" "}
           {/* update this line */}
         </div>

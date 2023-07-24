@@ -1,114 +1,116 @@
-import React , {useEffect, useState}from "react";
+import React, { useEffect, useState } from "react";
 import { style } from "../js/style";
 import Sociallink from "./sociallink";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import axios from "axios";
-import { validateEmail, validatePassword, wrongEmailMessage, wrongPasswordMessage } from "./Validations/validation";
+import {
+  validateEmail,
+  validatePassword,
+  wrongEmailMessage,
+  wrongPasswordMessage,
+} from "./Validations/validation";
 import { toast, ToastContainer } from "react-toastify";
-import 'react-toastify/dist/ReactToastify.css';
-
+import "react-toastify/dist/ReactToastify.css";
 
 const SignupForm = () => {
+  const [city, setcity] = useState("");
+  const [country, setcountry] = useState("");
+  const [state, setstate] = useState("");
 
-  const [city,setcity]=useState('')
-  const [country,setcountry]=useState('')
-  const [state,setstate]=useState('')
-  
-  
-  useEffect( ()=>{
+  useEffect(() => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(async (position) => {
+        await axios
+          .get(
+            `https://us1.locationiq.com/v1/reverse?key=pk.53366cb9c6abb1eceb25965a37306fb8&lat=34.190053&lon=73.2374056&format=json`
+          )
+          .then((res) => {
+            // console.log(res.data)
+            setcity(res.data.address.city);
+            setcountry(res.data.address.country);
+            setstate(res.data.address.state);
+          })
+          .catch((err) => {
+            console.log(err);
+          });
 
-    if(navigator.geolocation){
-      navigator.geolocation.getCurrentPosition( async (position)=>{
-        await axios.get(`https://us1.locationiq.com/v1/reverse?key=pk.53366cb9c6abb1eceb25965a37306fb8&lat=34.190053&lon=73.2374056&format=json`).then((res)=>{
-          // console.log(res.data)
-          setcity(res.data.address.city)
-          setcountry(res.data.address.country)
-          setstate(res.data.address.state)
-
-        })
-        .catch((err)=>{
-          console.log(err)
-        })
-
-        console.log(city,country,state)
-      })
-  }
-}
-  ,[])
+        console.log(city, country, state);
+      });
+    }
+  }, []);
   // Handle form submission
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if(city === ''){
-      setcity(event.target.city.value)
+    if (city === "") {
+      setcity(event.target.city.value);
     }
-    if(country === ''){
-      setcountry(event.target.country.value)
+    if (country === "") {
+      setcountry(event.target.country.value);
     }
-    if(state === ''){
-      setstate(event.target.state.value)
+    if (state === "") {
+      setstate(event.target.state.value);
     }
 
-    
     console.log(city);
     console.log(country);
     console.log(state);
 
-
     console.log(event.target.confirmpassword.value);
-if(validateEmail( event.target.email.value ) && validatePassword( event.target.password.value ) && validatePassword( event.target.confirmpassword.value )){
-    if(event.target.password.value!==event.target.confirmpassword.value){
-      toast.error("Password and Confirm Password does not match", {
-        position: toast.POSITION.TOP_RIGHT
-      });
-      return
-    }
-    else{
-      const data = JSON.stringify({
-        email: event.target.email.value,
-        password: event.target.password.value,
-        city:city==='' ? event.target.city.value : city,
-        country:country ==='' ? event.target.country.value : country,
-        state:state===''? event.target.state.value : state,
+    if (
+      validateEmail(event.target.email.value) &&
+      validatePassword(event.target.password.value) &&
+      validatePassword(event.target.confirmpassword.value)
+    ) {
+      if (event.target.password.value !== event.target.confirmpassword.value) {
+        toast.error("Password and Confirm Password does not match", {
+          position: toast.POSITION.TOP_RIGHT,
+        });
+        return;
+      } else {
+        const data = JSON.stringify({
+          email: event.target.email.value,
+          password: event.target.password.value,
+          city: city === "" ? event.target.city.value : city,
+          country: country === "" ? event.target.country.value : country,
+          state: state === "" ? event.target.state.value : state,
+        });
 
-      });
-  
-      const config = {
-        method: 'post', // Use 'post' for login requests
-        maxBodyLength: Infinity,
-        url: 'https://www.outscore.com/api/signup',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        data: data,
-      };
+        const config = {
+          method: "post", // Use 'post' for login requests
+          maxBodyLength: Infinity,
+          url: "https://www.outscore.com/api/signup",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          data: data,
+        };
 
-      console.log(data)
-  
-      try {
-        const response = await axios.request(config);
-        console.log(JSON.stringify(response.data));
-        window.location.href= "/signin";
-        // dispatch(userActions.setAuthToken(response.data.token));
-      } catch (error) {
-        console.log(error);
+        console.log(data);
+
+        try {
+          const response = await axios.request(config);
+          console.log(JSON.stringify(response.data));
+          window.location.href = "/signin";
+          // dispatch(userActions.setAuthToken(response.data.token));
+        } catch (error) {
+          console.log(error);
+        }
       }
-  
+    } else if (!validateEmail(event.target.email.value)) {
+      toast.error(wrongEmailMessage, {
+        position: toast.POSITION.TOP_RIGHT,
+      });
+    } else if (
+      !validatePassword(event.target.password.value) ||
+      !validatePassword(event.target.confirmpassword.value)
+    ) {
+      toast.error(wrongPasswordMessage, {
+        position: toast.POSITION.TOP_RIGHT,
+      });
     }
-  }
-  else if (!validateEmail( event.target.email.value )){
-    toast.error(wrongEmailMessage, {
-      position: toast.POSITION.TOP_RIGHT
-    });
-
-  }
-  else if(!validatePassword( event.target.password.value ) || !validatePassword( event.target.confirmpassword.value )){
-    toast.error(wrongPasswordMessage, {
-      position: toast.POSITION.TOP_RIGHT
-    });
-  }
 
     // Implement your sign-in logic here
     // window.location.href = "/index";
@@ -174,58 +176,50 @@ if(validateEmail( event.target.email.value ) && validatePassword( event.target.p
         </div>
       </div>
 
-
-      <div className="mb-1 col-10 mx-auto">
+      {/* <div className="mb-1 col-10 mx-auto">
         <div className="input-group mb-3">
           <span className="input-group-text">
-            {" "}
+            {" "} */}
             {/* <FontAwesomeIcon icon={faLock} /> */}
-          </span>
+          {/* </span>
           <input
             type="text"
             className="form-control p-3"
             placeholder="Enter Country"
             id="country"
-            
           />
-          
         </div>
-      </div>
+      </div> */}
 
-      <div className="mb-1 col-10 mx-auto">
+      {/* <div className="mb-1 col-10 mx-auto">
         <div className="input-group mb-3">
           <span className="input-group-text">
-            {" "}
+            {" "} */}
             {/* <FontAwesomeIcon icon={faLock} /> */}
-          </span>
+          {/* </span>
           <input
             type="text"
             className="form-control p-3"
             placeholder="Enter State"
             id="state"
-            
           />
-          
         </div>
-      </div>
+      </div> */}
 
-
-      <div className="mb-1 col-10 mx-auto">
+      {/* <div className="mb-1 col-10 mx-auto">
         <div className="input-group mb-3">
           <span className="input-group-text">
-            {" "}
+            {" "} */}
             {/* <FontAwesomeIcon icon={faLock} /> */}
-          </span>
+          {/* </span>
           <input
             type="text"
             className="form-control p-3"
             placeholder="Enter City"
             id="city"
-            
           />
-          
         </div>
-      </div>
+      </div> */}
       <div className="mb-3 col-10 text-end mx-auto">
         <Link to="/forgetpass">Forgot Password?</Link>
       </div>
@@ -234,7 +228,7 @@ if(validateEmail( event.target.email.value ) && validatePassword( event.target.p
       </button>
       <br />
       <br />
-      <Sociallink heading={'Sign In now'} route={'/signin'} />
+      <Sociallink heading={"Sign In now"} route={"/signin"} />
     </form>
   );
 };

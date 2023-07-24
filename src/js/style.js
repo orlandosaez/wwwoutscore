@@ -22,7 +22,7 @@ export const style = {
     background: "#F9F9F9",
   },
   dashboardheading: {
-    fontFamily: "Inter",
+    fontFamily: "SansSerif",
     fontSize: "67px",
     fontWeight: "700",
     color:"#A1FFD8"

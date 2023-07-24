@@ -33,7 +33,7 @@ function AnimatedText() {
           sentenceIndex = (sentenceIndex + 1) % texts.length;
           setIsAnimating(true);
           startAnimation();
-        }, 1000); // Delay before starting the animation for the next sentence (adjust as needed)
+        }, 1500); // Delay before starting the animation for the next sentence (adjust as needed)
       }
     };
 
