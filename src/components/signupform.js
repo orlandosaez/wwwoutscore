@@ -44,19 +44,19 @@ const SignupForm = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (city === "") {
-      setcity(event.target.city.value);
-    }
-    if (country === "") {
-      setcountry(event.target.country.value);
-    }
-    if (state === "") {
-      setstate(event.target.state.value);
-    }
+    // if (city === "") {
+    //   setcity(event.target.city.value);
+    // }
+    // if (country === "") {
+    //   setcountry(event.target.country.value);
+    // }
+    // if (state === "") {
+    //   setstate(event.target.state.value);
+    // }
 
-    console.log(city);
-    console.log(country);
-    console.log(state);
+    // console.log(city);
+    // console.log(country);
+    // console.log(state);
 
     console.log(event.target.confirmpassword.value);
     if (
@@ -73,9 +73,12 @@ const SignupForm = () => {
         const data = JSON.stringify({
           email: event.target.email.value,
           password: event.target.password.value,
-          city: city === "" ? event.target.city.value : city,
-          country: country === "" ? event.target.country.value : country,
-          state: state === "" ? event.target.state.value : state,
+          // city: city === "" ? event.target.city.value : city,
+          // country: country === "" ? event.target.country.value : country,
+          // state: state === "" ? event.target.state.value : state,
+          city:city,
+        country:country,
+        state:state
         });
 
         const config = {
@@ -88,7 +91,7 @@ const SignupForm = () => {
           data: data,
         };
 
-        console.log(data);
+        // console.log(data);
 
         try {
           const response = await axios.request(config);
