@@ -24,7 +24,7 @@ const Faq = () => {
   }, []);
 
   return (
-    <div className="dashboard" style={{ background: "#168356" }}>
+    <div className="dashboard" style={{ background: "#168356",height:'100vh' }}>
       <div className="container-fluid p-md-5 p-sm-0">
         <IndexHeader />
         <br />

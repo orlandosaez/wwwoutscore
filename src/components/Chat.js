@@ -1,5 +1,4 @@
-import React, { useState,useEffect, useSyncExternalStore } from "react";
-import { Form } from "react-bootstrap";
+import React, { useState,useEffect } from "react";
 import ChatInput from "./ChatInput";
 import Button from "./button";
 import avatar from "../assest/img/avatar.png";
@@ -8,7 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faThumbsUp, faThumbsDown } from "@fortawesome/free-solid-svg-icons";
 import { useSelector } from "react-redux/es/hooks/useSelector";
 import axios from "axios";
-import { ToastContainer,toast } from "react-toastify";
+import {toast } from "react-toastify";
 import FormData from "form-data";
 import FeedbackForm from "./FeedbackForm";
 
@@ -52,7 +51,7 @@ export default function Chat({chat,setchat}) {
         let config = {
           method: 'post',
           maxBodyLength: Infinity,
-          url: 'https://www.outscore.com/api/agronomyBot',
+          url: 'http://www.outscore.com/api/agronomyBot',
           headers: { 
             'Authorization': `Bearer ${auth_token}`, 
           },
@@ -80,6 +79,10 @@ export default function Chat({chat,setchat}) {
           
         .catch((error) => {
           console.log(error);
+          toast.error('Something went wrong', {
+            position: toast.POSITION.TOP_RIGHT,
+          }
+          );
         }).finally(()=>{
             setisLoading(false);
         });
@@ -92,53 +95,74 @@ export default function Chat({chat,setchat}) {
 
   },[whatcanidosec,howcanwetalk]);
 
-  const handleLike = (e, id) => {
-    // write rest of the writing logic here
-  
-    console.log(e.target.parentNode);
-    document.getElementById(id).classList.add('d-none');
-  
+  const handleLike = async (e, index) => {
+    let button = document.getElementById(`likebutton-${index}`);
     // Get the computed background color
     const computedColor = window.getComputedStyle(e.currentTarget).backgroundColor;
   
-    if (computedColor === "rgb(22, 131, 86)") {
-      console.log('if');
-      e.currentTarget.style.backgroundColor = "transparent";
-      e.currentTarget.style.color = '#168356';
-    } else {
-      console.log('else');
-      e.currentTarget.style.backgroundColor = "#168356";
-      e.currentTarget.style.color = '#fff';
-      toast.error("This functionality is yet to be implemented", {
+    button.style.backgroundColor = "#168356";
+    button.style.color = '#fff';
+     
 
+    let data = JSON.stringify({
+      "feedback": true,
+      "suggestion": "null",
+      "question": chat[index-1].message,
+      "response": chat[index].message
+    });
+
+    let config = {
+      method: 'post',
+      maxBodyLength: Infinity,
+      url: 'http://www.outscore.com/api/feedback',
+      headers: { 
+        'Content-Type': 'application/json', 
+        'Authorization': `Bearer ${auth_token}`
+      },
+      data : data
+    };
+
+    await axios.request(config)
+    .then((response) => {
+      console.log(JSON.stringify(response.data));
+      document.getElementById(`dislike-form-${index}`).classList.add('d-none');
+      toast.success('Feedback Submitted Successfully', {
         position: toast.POSITION.TOP_RIGHT,
-        autoClose: 2000,
-        hideProgressBar: true,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        });
-    }
-  
-    
+      }
+     
+      );
+      button.style.backgroundColor = "transparent";
+      button.style.color = '#168356'
+      
+    })
+    .catch((error) => {
+      console.log(error);
+      toast.error('Something went wrong', {
+        position: toast.POSITION.TOP_RIGHT,
+      }
+      );
+
+    });    
     setLiked(true);
     setDisliked(false);
   };
   
 
-  const handleDislike = (e,id) => {
+  const handleDislike = (e,index) => {
     console.log(e.currentTarget.style.color)
+
+    let form  = document.getElementById(`dislike-form-${index}`);
+    let button = document.getElementById(`dislikebutton-${index}`);
     e.preventDefault();
-    if(document.getElementById(id).classList.contains('d-none')){
-      document.getElementById(id).classList.remove('d-none')
-      e.currentTarget.style.backgroundColor = "#168356";
-      e.currentTarget.style.color = '#fff'
+    if(form.classList.contains('d-none')){
+      form.classList.remove('d-none');
+      button.style.backgroundColor = "#168356";
+      button.style.color = '#fff'
     }
     else{
-      document.getElementById(id).classList.add('d-none')
-      e.currentTarget.style.backgroundColor = "transparent";
-      e.currentTarget.style.color = '#168356'
+      form.classList.add('d-none')
+      button.style.backgroundColor = "transparent";
+      button.style.color = '#168356'
     }
     setDisliked(true);
   };
@@ -329,8 +353,8 @@ export default function Chat({chat,setchat}) {
           <div className="d-inline-block d-flex px-5 pb-4">
             <div className="ms-5 ps-4"></div>{" "}
             <button
-              id="likebutton"
-              onClick={(e)=>{handleLike(e,`dislike-form-${index}`)}}
+              id={`likebutton-${index}`}
+              onClick={(e)=>{handleLike(e,index)}}
               className={`btn ${liked ? "btn-primary" : "btn-outline-success"}`}
               style={{
                 borderColor: "#168356",
@@ -342,8 +366,8 @@ export default function Chat({chat,setchat}) {
             </button>
             <div className="px-3"></div> 
             <button
-              id='dislikebutton'
-              onClick={(e)=>{handleDislike(e,`dislike-form-${index}`);}}
+              id={`dislikebutton-${index}`}
+              onClick={(e)=>{handleDislike(e,index);}}
               className={`btn ${
                 disliked ? "btn-primary" : "btn-outline-danger"
               }`}
@@ -361,6 +385,7 @@ export default function Chat({chat,setchat}) {
 
         <FeedbackForm index={index} 
         chat={ chat }
+        setdisliked={setDisliked}
           />
               </>
             )

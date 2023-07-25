@@ -1,38 +1,18 @@
 import React,{useState, useEffect} from 'react'
 import { Form } from 'react-bootstrap';
-import axios from 'axios';
-import FormData from 'form-data';
+import axios from 'axios'; 
 import { toast,ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useSelector } from 'react-redux';
 
 
-export default function FeedbackForm({index, chat}) {
+export default function FeedbackForm({index, chat, setdisliked}) {
     const [isIrrelevant, setIsIrrelevant] = useState(false);
     const [isNotFactual, setIsNotFactual] = useState(false);
     const auth_token = useSelector((state) => state.user.auth_token);
 
-    // useEffect(() => {
-    //     const formData = new FormData();
-    //     formData.append('feedback', 'true');
-    //     formData.append('suggestion', 'this answer is acceptable');
-    //     formData.append('question', "How do I find out if the tandem truck I'm looking has no loan against it and has been in no accident.");
-    //     formData.append('response', "To determine if a tandem truck has no loan against it and has been in no accidents, you can follow these steps:\n\n1. Obtain the vehicle identification number (VIN) of the tandem truck you are interested in. You can usually find the VIN on the truck's dashboard, driver-side door jamb, or on the registration paperwork.\n\n2. Perform a lien check to verify if the truck has any outstanding loans or liens against it. You can do this by contacting the local Department of Motor Vehicles (DMV) or equivalent agency in your area. Provide them with the VIN and request a lien check. They will be able to tell you if the truck has any active loans or liens.\n\n3. Conduct a vehicle history report to check if the truck has been involved in any accidents. There are various online services that provide detailed vehicle history reports based on the VIN. These reports usually include accident history, title information, odometer readings, and more. Some popular vehicle history report providers include Carfax, AutoCheck, and VinAudit.\n\nBy performing a lien check and obtaining a vehicle history report, you should be able to gather information about the tandem truck's loan status and accident history. Remember to carefully review the reports and verify the information before making any purchasing decisions.");
+  
     
-    //     const config = {
-    //       method: 'post', // Change method to 'post' as per the provided Axios request
-    //       maxBodyLength: Infinity,
-    //       url: 'http://www.outscore.com/api/feedback',
-    //       headers: { 
-    //         'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2OTA5MDg5ODMsImlhdCI6MTY5MDA0MzEyMywic3ViIjoxM30.gLrl16E89eH8P6t0yRTgAK75APgkFwsmhELIU9K8NAc', 
-    //         ...formData.getHeaders()
-    //       },
-    //       data: formData
-    //     };
-    
-    //    
-    //   }, []);
-
     const handleIrrelevantChange = (e) => {
         setIsIrrelevant(e.target.checked);
         setIsNotFactual(false);
@@ -56,42 +36,50 @@ export default function FeedbackForm({index, chat}) {
         otherInput.value = "";
 
 
-        toast.error("This functionality is yet to be implemented", {
-
+   
+        let data = JSON.stringify({
+          "feedback": false,
+          "suggestion": JSON.stringify(feedback),
+          "question": chat[index-1].message,
+          "response": chat[index].message
+        });
+  
+        let config = {
+          method: 'post',
+          maxBodyLength: Infinity,
+          url: 'http://www.outscore.com/api/feedback',
+          headers: { 
+            'Content-Type': 'application/json', 
+            'Authorization': `Bearer ${auth_token}`
+          },
+          data : data
+        };
+  
+        let form = document.getElementById(`dislike-form-${index}`);
+        let button = document.getElementById(`dislikebutton-${index}`);
+        await axios.request(config)
+        .then((response) => {
+          console.log(JSON.stringify(response.data));
+          document.getElementById(`dislike-form-${index}`).classList.add('d-none');
+          toast.success('Feedback Submitted Successfully', {
             position: toast.POSITION.TOP_RIGHT,
-            autoClose: 2000,
-            hideProgressBar: true,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-            });
+          }
+          );
 
-        // var axios = require("axios").default;
-        // let data =  new FormData();
-        // data.append('feedback', 'true');
-        // data.append('suggestion', 'this answer is acceptable');
-        // data.append('question', 'How do I  find out if the tandem truck i\'m looking has no loan against it and has been in no accident.');
-        // data.append('response', 'To determine if a tandem truck has no loan against it and has been in no accidents, you can follow these steps:\\n\\n1. Obtain the vehicle identification number (VIN) of the tandem truck you are interested in. You can usually find the VIN on the truck\'s dashboard, driver-side door jamb, or on the registration paperwork.\\n\\n2. Perform a lien check to verify if the truck has any outstanding loans or liens against it. You can do this by contacting the local Department of Motor Vehicles (DMV) or equivalent agency in your area. Provide them with the VIN and request a lien check. They will be able to tell you if the truck has any active loans or liens.\\n\\n3. Conduct a vehicle history report to check if the truck has been involved in any accidents. There are various online services that provide detailed vehicle history reports based on the VIN. These reports usually include accident history, title information, odometer readings, and more. Some popular vehicle history report providers include Carfax, AutoCheck, and VinAudit.\\n\\nBy performing a lien check and obtaining a vehicle history report, you should be able to gather information about the tandem truck\'s loan status and accident history. Remember to carefully review the reports and verify the information before making any purchasing decisions.');
-        
-        // let config = {
-        //   method: 'get',
-        //   maxBodyLength: Infinity,
-        //   url: 'http://www.outscore.com/api/feedback',
-        //   headers: { 
-        //     'Authorization': `Bearer ${auth_token}`, 
-        //     // ...data.getHeaders()
-        //   },
-        //   data : data
-        // };
-        
-        // axios.request(config)
-        // .then((response) => {
-        //   console.log(JSON.stringify(response.data));
-        // })
-        // .catch((error) => {
-        //   console.log(error);
-        // });
+          form.classList.add('d-none');
+          button.style.backgroundColor = "transparent";
+          button.style.color = '#168356'
+
+
+          setdisliked(false);
+
+
+
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+  
         
 
 

@@ -84,7 +84,7 @@ const SignupForm = () => {
         const config = {
           method: "post", // Use 'post' for login requests
           maxBodyLength: Infinity,
-          url: "https://www.outscore.com/api/signup",
+          url: "http://www.outscore.com/api/signup",
           headers: {
             "Content-Type": "application/json",
           },
