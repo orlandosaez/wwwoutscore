@@ -9,7 +9,10 @@ import axios from "axios";
 import ReactModal from 'react-modal';
 import Dropdown from "./Dropdown";
 import { State, City } from 'country-state-city';
+import {toast,ToastContainer} from 'react-toastify';
 export function logout(auth_token) {
+
+  
   const config = {
     method: 'post',
     maxBodyLength: Infinity,
@@ -40,10 +43,14 @@ export default function Dashboard(){
       
   ]);
   
-  const [country, setcountry] = useState("US")
+
+  const [country, setcountry] = useState("United States")
   const [state, setstate] = useState('AK')
   const [city, setcity] = useState('Anchorage')
   const [showModal, setShowModal] = useState(false);
+
+
+  
 
 
   const updateUser = async (e) =>{
@@ -55,6 +62,9 @@ let data = JSON.stringify({
   "state": state,
   "country": country
 });
+
+
+
 
 let config = {
   method: 'post',
@@ -70,6 +80,11 @@ let config = {
 await axios.request(config)
 .then((response) => {
   console.log(JSON.stringify(response.data));
+  toast.success("Location updated successfully", {
+    position: toast.POSITION.TOP_RIGHT
+  });
+
+  
   setShowModal(false)
 })
 .catch((error) => {
@@ -93,7 +108,7 @@ await axios.request(config)
 
     axios.request(config)
     .then((response) => {
-      setcountry(response.data.country)
+      setcountry("US")
       setstate(response.data.state)
       setcity(response.data.city)
 
@@ -103,6 +118,9 @@ await axios.request(config)
     });
 
     console.log(country,state,city)
+
+   
+
 }
   ,[])
 
@@ -114,6 +132,7 @@ await axios.request(config)
   }, []);
     return(
       <div className="container-fluid">
+      <ToastContainer />
         <Sidebar
         chat={chat}
         setchat={setchat}

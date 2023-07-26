@@ -101,14 +101,14 @@ export default function FeedbackForm({index, chat, setdisliked}) {
           >
             What’s wrong with my answer?
           </h4>
-    <Form className="px-4" onSubmit={(e)=>{
+    <Form className="px-2" onSubmit={(e)=>{
         handleFeedback(e);
       }}
       method='post'
       >
-        <div className="form-check form-check-inline">
+        <div className=" form-check form-check-inline">
           <input
-            className="form-check-input"
+            className=" form-check-input"
             type="checkbox"
             id="irrelevantCheckbox"
             checked={isIrrelevant}
@@ -116,7 +116,7 @@ export default function FeedbackForm({index, chat, setdisliked}) {
             style={{ display: "none" }}
           />
           <label
-            className={`form-check-label btn ${
+            className={` form-check-label btn ${
               isIrrelevant ? "btn-primary active" : "btn-light"
             }`}
             htmlFor="irrelevantCheckbox"
@@ -158,7 +158,7 @@ export default function FeedbackForm({index, chat, setdisliked}) {
           </label>
         </div>
 
-        <div className="mt-3 col-7 mx-4">
+        <div className="mt-3 col-sm-12 col-md-7   mx-4">
           <input
             type="text"
             id="otherInput"
@@ -174,9 +174,14 @@ export default function FeedbackForm({index, chat, setdisliked}) {
           />
         </div>
 
-        <input type="submit" className="rounded-3 m-3 chatbutton p-2 " style={{ 
-          backgroundColor: '#168356',
-         }}/>
+        <div className='col col-md-4 col-sm-12 feedbackbtn'
+        
+        >
+          <input type="submit" className="rounded-3 m-3 chatbutton p-2 " style={{ 
+            backgroundColor: '#168356',
+          }}/>
+
+        </div>
       </Form>
     </div>
   )

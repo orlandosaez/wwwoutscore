@@ -289,8 +289,7 @@ export default function Chat({chat,setchat}) {
               className=" px-4 flex-grow-1 bd-highlight"
               style={{ fontSize: "16px" }}
             >
-              I’m pretty knowledgeable about row crop agriculture, especially
-              machinery and crop management practices. I’m pretty knowledgeable
+              I’m pretty knowledgeable
               about row crop agriculture, especially machinery and crop
               management practices. In the future, I would like to connect and
               learn more about your specific equipment and environment in your

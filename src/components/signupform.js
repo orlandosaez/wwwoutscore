@@ -24,9 +24,10 @@ const SignupForm = () => {
   useEffect(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(async (position) => {
+        console.log(position.coords.latitude, position.coords.longitude);
         await axios
           .get(
-            `https://us1.locationiq.com/v1/reverse?key=pk.53366cb9c6abb1eceb25965a37306fb8&lat=34.190053&lon=73.2374056&format=json`
+            `https://us1.locationiq.com/v1/reverse?key=pk.53366cb9c6abb1eceb25965a37306fb8&lat=${position.coords.latitude}&lon=${position.coords.longitude}&format=json`
           )
           .then((res) => {
             // console.log(res.data)
@@ -85,6 +86,10 @@ const SignupForm = () => {
         try {
           const response = await axios.request(config);
           console.log(JSON.stringify(response.data));
+          toast.success("Account Created Successfully", {
+            position: toast.POSITION.TOP_RIGHT,
+          });
+
           window.location.href = "/signin";
           // dispatch(userActions.setAuthToken(response.data.token));
         } catch (error) {

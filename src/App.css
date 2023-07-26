@@ -81,8 +81,16 @@ p{
   padding-right: 8vh;
 }
 
+.feedbackbtn
+{
+
+}
+
 @media screen and (max-width: 750px) {
-  
+  .feedbackbtn{
+    display: flex;
+    justify-content: center;
+  }
   .chatResponse{
     display: block;
     padding: 1vh;
