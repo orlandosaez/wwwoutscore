@@ -3,8 +3,26 @@ import { style } from "../js/style";
 import google from "../assest/img/google 1.png";
 import facebook from "../assest/img/facebook 1.png";
 import { Link } from "react-router-dom";
+import { useEffect } from "react";
+const Sociallink = ({heading, route}) => {
 
-const sociallink = ({heading, route}) => {
+    useEffect(() => {
+      // google.accounts.id.initialize(
+      //   {
+      //     client_id:"385773242209-ppqlnsr20j4c5qvfc6e0282h52q5ulqd.apps.googleusercontent.com",
+      //     callback: handleCredentialResponse,
+
+
+      // )
+    }, []);
+
+    const handleCredentialResponse = (response) => {
+      if (response.credential) {
+        // Send the credential to your auth backend.
+        console.log(response.credential);
+      }
+    };
+
     return (
         <div>
         <div className="row col-7 mx-auto">
@@ -41,5 +59,5 @@ const sociallink = ({heading, route}) => {
     );
   };
   
-  export default sociallink;
+  export default Sociallink;
   

@@ -31,15 +31,13 @@ const Resetpassform = () => {
           data : data
         };
         
-        await axios.request(config)
+        axios.request(config)
         .then((response) => {
           console.log(JSON.stringify(response.data));
-          toast.error('API problem! Will be resolved soon', {
-
+          toast.error(response.data.Message, {
             position: toast.POSITION.TOP_RIGHT
 
-        });
-
+          });
           navigate("/signin");
         })
         .catch((error) => {
