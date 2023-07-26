@@ -49,8 +49,14 @@ export default function PageTopNav({setchat,setShowModal}) {
        <Dropdown>
       <Dropdown.Toggle style={{ 
         backgroundColor: '#168356',
+        border:'none',
        }} variant="success" id="dropdown-basic">
-        <img src={avatar} alt='avatar' className=''/>
+        <img src={avatar} alt='avatar' className='img-fluid'
+        style={{
+          width:'40px',
+          height:'40px',
+        }}
+        />
       </Dropdown.Toggle>
 
       <Dropdown.Menu style={{ 
