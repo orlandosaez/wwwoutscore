@@ -34,6 +34,13 @@ const Resetpassform = () => {
         await axios.request(config)
         .then((response) => {
           console.log(JSON.stringify(response.data));
+          toast.error('API problem! Will be resolved soon', {
+
+            position: toast.POSITION.TOP_RIGHT
+
+        });
+
+          navigate("/signin");
         })
         .catch((error) => {
           console.log(error);
