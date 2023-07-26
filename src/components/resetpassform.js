@@ -1,20 +1,25 @@
-import React from "react";
+import React,{useState} from "react";
 import { style } from "../js/style";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope , faEye, faEyeSlash} from "@fortawesome/free-solid-svg-icons";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { validatePassword, wrongPasswordMessage } from "./Validations/validation";
 import { useNavigate } from "react-router-dom";
+import { connect } from "react-redux";
 const Resetpassform = () => {
   const { token } = useParams();
   const navigate = useNavigate();
 
+  const [showPassword1, setShowPassword1] = useState(false);
+  const [showPassword2, setShowPassword2] = useState(false);
   const onSubmit = async (e) => {
     e.preventDefault();
+    console.log(validatePassword( e.target.password.value ) && validatePassword( e.target.confirmpassword.value ));
     if( validatePassword( e.target.password.value ) && validatePassword( e.target.confirmpassword.value )){
+      // console.log("hello");
       try {
         const data = JSON.stringify({
           password: e.target.password.value,
@@ -55,6 +60,7 @@ const Resetpassform = () => {
         position: toast.POSITION.TOP_RIGHT
       });
     }
+    console.log(e.target.password.value);
   };
 
   return (
@@ -63,7 +69,7 @@ const Resetpassform = () => {
       className="border rounded-2 text-center py-5 bg-white  "
       style={style.signin}
     >
-      {/* <ToastContainer /> */}
+      <ToastContainer />
       
       <br /><br />
       <h1 className="fw-bold" style={style.heading}>
@@ -79,13 +85,20 @@ const Resetpassform = () => {
             <FontAwesomeIcon icon={faEnvelope} />
           </span>
           <input
-            type="password"
+            type={showPassword1 ? 'text' : 'password'}
             className="form-control p-3"
             placeholder="New Password "
             id="password"
             name="password"
             required
           />
+           <span className="input-group-text" onClick={()=>{
+              setShowPassword1(!showPassword1);
+            
+           }}>
+              <FontAwesomeIcon icon={showPassword1 ? faEyeSlash : faEye} />
+            </span>
+          
         </div>
       </div>
       <div className="mb-3 col-10 mx-auto">
@@ -95,13 +108,19 @@ const Resetpassform = () => {
             <FontAwesomeIcon icon={faEnvelope} />
           </span>
           <input
-            type="password"
+            type={showPassword2 ? 'text' : 'password'}
             className="form-control p-3"
             placeholder="Confirm Password"
             id="confirmpassword"
             name="confirmpassword"
             required
           />
+          <span className="input-group-text" onClick={()=>{
+              setShowPassword2(!showPassword2);
+            
+           }}>
+              <FontAwesomeIcon icon={showPassword2 ? faEyeSlash : faEye} />
+            </span>
         </div>
       </div>
       <br/>

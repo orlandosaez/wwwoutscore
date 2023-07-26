@@ -1,19 +1,27 @@
-import React from "react";
+import React,{useState} from "react";
 import { style } from "../js/style";
 import Sociallink from "./sociallink";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { userActions } from "./Redux/userslice";
 import axios from "axios";
 import { validateEmail, validatePassword, wrongEmailMessage, wrongPasswordMessage } from "./Validations/validation";
 import { toast, ToastContainer } from "react-toastify";
+import { faEnvelope,faLock, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+
+
 import 'react-toastify/dist/ReactToastify.css';
 
 const SignInForm = () => {
 
   const dispatch = useDispatch();
+  const [showPassword, setShowPassword] = useState(false);
+
+const handleShowPassword = () => {
+  setShowPassword(!showPassword);
+};
+
 
 
 
@@ -97,20 +105,24 @@ const SignInForm = () => {
         </div>
       </div>
       <div className="mb-1 col-10 mx-auto">
-        <div className="input-group mb-3">
-          <span className="input-group-text">
-            {" "}
-            <FontAwesomeIcon icon={faLock} />
-          </span>
-          <input
-            type="password"
-            className="form-control p-3"
-            placeholder="Enter Password"
-            id="password"
-            required
-          />
-          
-        </div>
+
+        {/* return ( */}
+          <div className="input-group mb-3">
+            <span className="input-group-text">
+              <FontAwesomeIcon icon={faLock} />
+            </span>
+            <input
+              type={showPassword ? 'text' : 'password'}
+              className="form-control p-3"
+              placeholder="Enter Password"
+              id="password"
+              required
+            />
+            <span className="input-group-text" onClick={handleShowPassword}>
+              <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} />
+            </span>
+          </div>
+        {/* ); */}
       </div>
       <div className="mb-3 col-10 text-end mx-auto">
         <Link to="/forgetpass">Forgot Password?</Link>

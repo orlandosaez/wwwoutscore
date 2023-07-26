@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { style } from "../js/style";
 import Sociallink from "./sociallink";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope, faLock, faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import {
@@ -18,6 +18,8 @@ const SignupForm = () => {
   const [city, setcity] = useState("");
   const [country, setcountry] = useState("");
   const [state, setstate] = useState("");
+  const [showPassword1, setShowPassword1] = useState(false);
+  const [showPassword2, setShowPassword2] = useState(false);
 
   useEffect(() => {
     if (navigator.geolocation) {
@@ -44,19 +46,6 @@ const SignupForm = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    // if (city === "") {
-    //   setcity(event.target.city.value);
-    // }
-    // if (country === "") {
-    //   setcountry(event.target.country.value);
-    // }
-    // if (state === "") {
-    //   setstate(event.target.state.value);
-    // }
-
-    // console.log(city);
-    // console.log(country);
-    // console.log(state);
 
     console.log(event.target.confirmpassword.value);
     if (
@@ -153,13 +142,17 @@ const SignupForm = () => {
             <FontAwesomeIcon icon={faLock} />
           </span>
           <input
-            type="password"
+            type={showPassword1 ?"password":"text"}
             className="form-control p-3"
             placeholder="Enter Password"
             id="password"
             name="password"
             required
           />
+          <span className="input-group-text" onClick={() => setShowPassword1(!showPassword1)}>
+            <FontAwesomeIcon icon={showPassword1 ? faEyeSlash : faEye} />
+          </span>
+
         </div>
       </div>
       <div className="mb-1 col-10 mx-auto">
@@ -169,13 +162,17 @@ const SignupForm = () => {
             <FontAwesomeIcon icon={faLock} />
           </span>
           <input
-            type="password"
+            type={showPassword2?"password":"text"}
             className="form-control p-3"
             placeholder="Retype Password"
             id="confirmpassword"
             name="confirmpassword"
             required
           />
+          <span className="input-group-text" onClick={() => setShowPassword2(!showPassword2)}>
+            <FontAwesomeIcon icon={showPassword2 ? faEyeSlash : faEye} />
+          </span>
+          
         </div>
       </div>
 
