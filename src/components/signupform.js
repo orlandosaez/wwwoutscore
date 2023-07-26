@@ -142,7 +142,7 @@ const SignupForm = () => {
             <FontAwesomeIcon icon={faLock} />
           </span>
           <input
-            type={showPassword1 ?"password":"text"}
+            type={showPassword1 ?"text":"password"}
             className="form-control p-3"
             placeholder="Enter Password"
             id="password"
@@ -162,7 +162,7 @@ const SignupForm = () => {
             <FontAwesomeIcon icon={faLock} />
           </span>
           <input
-            type={showPassword2?"password":"text"}
+            type={showPassword2?"text":"password"}
             className="form-control p-3"
             placeholder="Retype Password"
             id="confirmpassword"
