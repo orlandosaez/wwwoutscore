@@ -48,6 +48,10 @@ const SignInForm = () => {
         window.location.href= "/dashboard";
       } catch (error) {
         console.log(error);
+        toast.error(error.response.data.message, {
+          position: toast.POSITION.TOP_RIGHT
+        });
+        
       }
 
       }

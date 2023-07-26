@@ -7,9 +7,10 @@ import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { validatePassword, wrongPasswordMessage } from "./Validations/validation";
-
+import { useNavigate } from "react-router-dom";
 const Resetpassform = () => {
   const { token } = useParams();
+  const navigate = useNavigate();
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -20,18 +21,25 @@ const Resetpassform = () => {
           confirmPassword: e.target.confirmpassword.value,
         });
   
-        const config = {
-          method: 'post', // Use 'post' instead of 'get' as you are sending data
+        let config = {
+          method: 'post',
           maxBodyLength: Infinity,
           url: `https://www.outscore.com/api/reset-password?authentication_token=${token}`,
-          headers: {
-            'Content-Type': 'application/json',
+          headers: { 
+            'Content-Type': 'application/json'
           },
-          data: data,
+          data : data
         };
-  
-        const response = await axios.request(config);
-        alert(JSON.stringify(response.data.Message));
+        
+        await axios.request(config)
+        .then((response) => {
+          console.log(JSON.stringify(response.data));
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+
+
       } catch (error) {
         console.log(error);
       }
@@ -50,7 +58,7 @@ const Resetpassform = () => {
       className="border rounded-2 text-center py-5 bg-white  "
       style={style.signin}
     >
-      <ToastContainer />
+      {/* <ToastContainer /> */}
       
       <br /><br />
       <h1 className="fw-bold" style={style.heading}>

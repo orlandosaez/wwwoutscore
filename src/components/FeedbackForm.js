@@ -47,7 +47,7 @@ export default function FeedbackForm({index, chat, setdisliked}) {
         let config = {
           method: 'post',
           maxBodyLength: Infinity,
-          url: 'http://www.outscore.com/api/feedback',
+          url: 'https://www.outscore.com/api/feedback',
           headers: { 
             'Content-Type': 'application/json', 
             'Authorization': `Bearer ${auth_token}`

@@ -51,7 +51,7 @@ export default function Chat({chat,setchat}) {
         let config = {
           method: 'post',
           maxBodyLength: Infinity,
-          url: 'http://www.outscore.com/api/agronomyBot',
+          url: 'https://www.outscore.com/api/agronomyBot',
           headers: { 
             'Authorization': `Bearer ${auth_token}`, 
           },
@@ -97,8 +97,6 @@ export default function Chat({chat,setchat}) {
 
   const handleLike = async (e, index) => {
     let button = document.getElementById(`likebutton-${index}`);
-    // Get the computed background color
-    const computedColor = window.getComputedStyle(e.currentTarget).backgroundColor;
   
     button.style.backgroundColor = "#168356";
     button.style.color = '#fff';
@@ -114,7 +112,7 @@ export default function Chat({chat,setchat}) {
     let config = {
       method: 'post',
       maxBodyLength: Infinity,
-      url: 'http://www.outscore.com/api/feedback',
+      url: 'https://www.outscore.com/api/feedback',
       headers: { 
         'Content-Type': 'application/json', 
         'Authorization': `Bearer ${auth_token}`
@@ -141,6 +139,8 @@ export default function Chat({chat,setchat}) {
         position: toast.POSITION.TOP_RIGHT,
       }
       );
+      button.style.backgroundColor = "transparent";
+      button.style.color = '#168356'
 
     });    
     setLiked(true);
@@ -223,7 +223,7 @@ export default function Chat({chat,setchat}) {
           className="mx-4 rounded my-2"
           style={{ backgroundColor: "#E5F7EA" }}
         >
-          <div className=" px-5 d-flex pt-4 ">
+          <div className=" chatResponse ">
             <img
               src={logo}
               alt="logo"
@@ -260,7 +260,7 @@ export default function Chat({chat,setchat}) {
 
 
       <div id="what-can-ido-section" className={whatcanidosec ? '' : 'd-none'}>
-        <div className="d-flex bd-highlight align-items-center px-4  ">
+        <div className="chatResponse  ">
           <img
             src={avatar}
             alt="avatar"
@@ -278,7 +278,7 @@ export default function Chat({chat,setchat}) {
           className="mx-4 rounded my-2"
           style={{ backgroundColor: "#E5F7EA" }}
         >
-          <div className=" px-5 d-flex pt-4 ">
+          <div className=" chatResponse">
             <img
               src={logo}
               alt="logo"
@@ -336,7 +336,7 @@ export default function Chat({chat,setchat}) {
           className="mx-4 rounded my-2"
           style={{ backgroundColor: "#E5F7EA" }}
         >
-          <div className=" px-5 d-flex pt-4 ">
+          <div className="chatResponse">
             <img
               src={logo}
               alt="logo"

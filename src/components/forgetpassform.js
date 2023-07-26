@@ -37,10 +37,10 @@ const Forgetpassform = () => {
          await axios.request(config).
          then((response) => {
           // console.log(response.data);
-        //   toast.success('Success Notification !', {
-        //     position: toast.POSITION.TOP_RIGHT
+          toast.success('Please Check you Email!', {
+            position: toast.POSITION.TOP_RIGHT
   
-        // });
+        });
           navigate("/signin");
         })
         .catch((error) => {
@@ -67,7 +67,7 @@ const Forgetpassform = () => {
       className="border rounded-2 text-center py-5 bg-white  "
       style={style.signin}
     >
-      <ToastContainer />
+      {/* <ToastContainer /> */}
       <br /><br />
       <h1 className="fw-bold" style={style.heading}>
       Forget Password

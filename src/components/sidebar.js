@@ -9,84 +9,23 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUndo } from "@fortawesome/free-solid-svg-icons";
 import "./style.css";
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { json, useNavigate } from "react-router-dom";
 import axios from "axios";
 import ReactModal from "react-modal";
+import { State, City, Country }  from 'country-state-city';
+import Dropdown from "./Dropdown";
 
 
-const styles = {
-  dpnone: {
-    display: "none !important",
-  },
-};
-
-function Sidebar({ children,chat,setchat }) {
+function Sidebar({ children,chat,setchat,setShowModal,state,country }) {
   const auth_token = useSelector((state) => state.user.auth_token);
   const navigate = useNavigate();
-  const [country, setcountry] = useState('USA')
-  const [state, setstate] = useState('Alaska')
-  const [city, setcity] = useState('Anchorage')
-  const [showModal, setShowModal] = useState(false);
+  // const [showModal, setShowModal] = useState(false);
 
 
-  const updateUser = async (e) =>{
-    e.preventDefault();
-
-    // const axios = require('axios');
-let data = JSON.stringify({
-  "city": city,
-  "state": state,
-  "country": country
-});
-
-let config = {
-  method: 'post',
-  maxBodyLength: Infinity,
-  url: 'https://www.outscore.com/api/update-user',
-  headers: { 
-    'Content-Type': 'application/json', 
-    'Authorization': `Bearer ${auth_token}`,
-  },
-  data : data
-};
-
-await axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-  setShowModal(false)
-})
-.catch((error) => {
-  console.log(error);
-});
 
 
-  }
 
-  useEffect( ()=>{
 
-    console.log('useeffect')
-    let config = {
-      method: 'post',
-      maxBodyLength: Infinity,
-      url: 'https://www.outscore.com/api/get-user',
-      headers: { 
-        'Authorization': `Bearer ${auth_token}`
-      },
-    };
-
-    axios.request(config)
-    .then((response) => {
-      console.log(JSON.stringify(response.data));
-      setcountry(response.data.country)
-      setstate(response.data.state)
-      setcity(response.data.city)
-
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-}
-  ,[])
 
   const handleHamburger = () => {
     if (document.getElementById("smallsidebar").classList.contains("d-none")) {
@@ -414,98 +353,7 @@ await axios.request(config)
       </div>
       <div className="col p-0 m-0">{children}
 
-      <ReactModal
-        isOpen={showModal}
-        contentLabel="Minimal Modal Example"
-        className="Modal p-5 "
-        overlayClassName="Overlay"
-        style={{ 
-          overlay: {
-            borderRadius:'10px',
-            backgroundColor: '#168356',
-            position:'absolute',
-            zIndex:1000,
-            top:'25%',
-            left:'50%',
-
-          },
-          content: {
-            // backgroundColor: 'rgba(0,0,0,0.5)',
-            // color: 'white',
-            // top: '50%',
-            // left: '50%',
-            // right: 'auto',
-            // bottom: 'auto',
-            // width: '50%',
-            // height: '50%',
-            // marginRight: '-50%',
-            // transform: 'translate(-50%, -50%)',
-          }
-
-
-
-         }}
-      >
-        <div className="d-flex justify-content-end">
-          <button className="btn btn-danger" onClick={()=>{
-            setShowModal(false)
-          }}>X</button>
-          </div>
-          <h2>Enter your location</h2>
-          <div className="d-flex justify-content-center">
-          
-          {/* //make a form with city country and state */}
-          <form onSubmit={updateUser}>
-            <div className="form-group">
-              <label htmlFor="city">City</label>
-              <input
-
-                type="text"
-                className=" p-2 form-control"
-                id="city"
-                placeholder="Enter city"
-                value={city}
-                onChange={(e)=>{
-                  setcity(e.target.value)
-                }
-                }
-              />
-
-<label htmlFor="state">state</label>
-              <input
-                type="text"
-                className="p-2 form-control"
-                id="state"
-                placeholder="Enter state"
-                value={state}
-                onChange={(e)=>{
-                  setstate(e.target.value)
-                }
-                }
-              />
-
-<label htmlFor="country">country</label>
-              <input
-                type="text"
-                className="p-2 form-control"
-                id="country"
-                placeholder="Enter country"
-                value={country}
-                onChange={(e)=>{
-                  setcountry(e.target.value)
-                }
-                }
-              />
-
-              <input type="submit"
-              className=" m-3 btn btn-primary"
-              value="Update"
-              />
-              </div>
-            </form>
-
-          </div>
-      </ReactModal>
+      
 
       </div>
     </div>
