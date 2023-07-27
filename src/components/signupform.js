@@ -13,8 +13,10 @@ import {
 } from "./Validations/validation";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useNavigate } from "react-router-dom";
 
 const SignupForm = () => {
+  const navigate = useNavigate();
   const [city, setcity] = useState("");
   const [country, setcountry] = useState("");
   const [state, setstate] = useState("");
@@ -88,9 +90,8 @@ const SignupForm = () => {
           console.log(JSON.stringify(response.data));
           toast.success("Account Created Successfully", {
             position: toast.POSITION.TOP_RIGHT,
-          });
-
-          window.location.href = "/signin";
+          })
+          navigate("/signin");
           // dispatch(userActions.setAuthToken(response.data.token));
         } catch (error) {
           console.log(error);

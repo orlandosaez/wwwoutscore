@@ -21,8 +21,8 @@ export default function Chat({chat,setchat}) {
     const [whatcanidosec, setWhatcanidosec] = useState(false);
     const [howcanwetalk, setHowcanwetalk] = useState(false);
     const [message, setMessage] = useState('');
+    const [reRender, setreRender] = useState(false);
     
-      //for checkbox button
     const [isIrrelevant, setIsIrrelevant] = useState(false);
     const [isNotFactual, setIsNotFactual] = useState(false);
     
@@ -366,7 +366,10 @@ export default function Chat({chat,setchat}) {
             <div className="px-3"></div> 
             <button
               id={`dislikebutton-${index}`}
-              onClick={(e)=>{handleDislike(e,index);}}
+              onClick={(e)=>{
+                handleDislike(e,index);
+                setreRender(!reRender);
+              }}
               className={`btn ${
                 disliked ? "btn-primary" : "btn-outline-danger"
               }`}

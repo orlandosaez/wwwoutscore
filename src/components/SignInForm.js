@@ -9,12 +9,13 @@ import axios from "axios";
 import { validateEmail, validatePassword, wrongEmailMessage, wrongPasswordMessage } from "./Validations/validation";
 import { toast, ToastContainer } from "react-toastify";
 import { faEnvelope,faLock, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
-
+import { useNavigate } from "react-router-dom";
 
 import 'react-toastify/dist/ReactToastify.css';
 
 const SignInForm = () => {
 
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const [showPassword, setShowPassword] = useState(false);
 
@@ -53,7 +54,12 @@ const handleShowPassword = () => {
         console.log(JSON.stringify(response.data.auth_token));
         dispatch(userActions.setAuthToken(response.data.auth_token));
         dispatch(userActions.setChat([]));
-        window.location.href= "/dashboard";
+        toast.success("Login Successful", {
+          position: toast.POSITION.TOP_RIGHT
+        });
+        setTimeout(() => {
+          navigate("/dashboard");
+        }, 1500);
       } catch (error) {
         console.log(error);
         toast.error(error.response.data.message, {

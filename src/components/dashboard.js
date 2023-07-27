@@ -42,15 +42,16 @@ export default function Dashboard(){
   const [chat, setchat] = useState([
       
   ]);
+  const US = 'United States'
+  
   
 
   const [country, setcountry] = useState("United States")
-  const [state, setstate] = useState('AK')
-  const [city, setcity] = useState('Anchorage')
+  const [province, setProvince] = useState('')
+  const [city, setcity] = useState('')
   const [showModal, setShowModal] = useState(false);
 
 
-  
 
 
   const updateUser = async (e) =>{
@@ -59,10 +60,9 @@ export default function Dashboard(){
     // const axios = require('axios');
 let data = JSON.stringify({
   "city": city,
-  "state": state,
-  "country": country
+  "state": province,
+  "country": "United States"
 });
-
 
 
 
@@ -77,6 +77,7 @@ let config = {
   data : data
 };
 
+console.log(data)
 await axios.request(config)
 .then((response) => {
   console.log(JSON.stringify(response.data));
@@ -84,12 +85,15 @@ await axios.request(config)
     position: toast.POSITION.TOP_RIGHT
   });
 
-  
+  console.log(data)
+  setcountry("United States")
   setShowModal(false)
 })
 .catch((error) => {
   console.log(error);
 });
+
+
 
 
   }
@@ -108,8 +112,8 @@ await axios.request(config)
 
     axios.request(config)
     .then((response) => {
-      setcountry("US")
-      setstate(response.data.state)
+      setcountry(response.data.country)
+      setProvince(response.data.state)
       setcity(response.data.city)
 
     })
@@ -117,12 +121,12 @@ await axios.request(config)
       console.log(error);
     });
 
-    console.log(country,state,city)
+    console.log(country,province,city)
 
    
 
 }
-  ,[])
+  ,[country])
 
   useEffect(() => {
     if(user.auth_token === null){
@@ -138,7 +142,7 @@ await axios.request(config)
         setchat={setchat}
         setShowModal={setShowModal}
         country={country}
-        state={state}
+        state={province}
 >
         <div className="dashboard">
           <Header
@@ -179,16 +183,6 @@ await axios.request(config)
             overflow: 'auto'
           },
           content: {
-            // backgroundColor: 'rgba(0,0,0,0.5)',
-            // color: 'white',
-            // top: '50%',
-            // left: '50%',
-            // right: 'auto',
-            // bottom: 'auto',
-            // width: '50%',
-            // height: '50%',
-            // marginRight: '-50%',
-            // transform: 'translate(-50%, -50%)',
             padding:'20px',
           }
 
@@ -205,9 +199,13 @@ await axios.request(config)
           <div className="d-flex justify-content-center">
           
           {/* //make a form with city country and state */}
-          <form onSubmit={updateUser}>
-            <div className="form-group">
-              <label htmlFor="city">Country</label>
+          <form onSubmit={updateUser}
+          style={{ 
+            width: '100%',
+           }}
+          >
+            <div className="form-group ">
+              <label htmlFor="city" className="mt-3">Country</label>
                 <Dropdown
                 classnames={"p-2 form-control"}
                 selected={country}
@@ -218,33 +216,36 @@ await axios.request(config)
                 </Dropdown>
 
 
-              <label htmlFor="state">state</label>
+              <label htmlFor="state" className="mt-3">State</label>
                 <Dropdown 
                   classnames={"p-2 form-control"} 
                   // s={state}
-                  options={State.getStatesOfCountry(country).map(state => ({
-                  value: state.isoCode,
+                  // selected={state}
+                  options={State.getStatesOfCountry('US').map(state => ({
+                  value: state.name,
                   displayValue: `${state.name} - ${state.isoCode}`
                 }))}
-                  onChange={setstate}       
+                  onChange={setProvince}       
                 >
                 </Dropdown>
 
-                <label htmlFor="country">City</label>
-                  <Dropdown 
-                  classnames={"p-2 form-control"} 
-                  // selected={city}
-                  options={City.getCitiesOfState(country, state).map(city => ({
-                    value: city.name,
-                    displayValue: city.name
-                }))}
-                  onChange={setcity}
-                >
-                </Dropdown>
+                <label htmlFor="country" className="mt-3">City</label>
+                  <input 
+                  type="text"
+                  className="form-control"
+                  id="city"
+                  name="city"
+                  value={city}
+                  onChange={(e)=>{
+                    setcity(e.target.value)
+                  }
+                  }
+                  placeholder="Enter your city"
+                  />
 
 
                   <input type="submit"
-                  className=" m-3 btn text-light"
+                  className=" my-3 btn text-light"
                   style={{ 
                     backgroundColor: '#168356',
                    }}

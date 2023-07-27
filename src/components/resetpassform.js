@@ -25,6 +25,10 @@ const Resetpassform = () => {
           password: e.target.password.value,
           confirmPassword: e.target.confirmpassword.value,
         });
+
+        console.log(
+          token
+          )
   
         let config = {
           method: 'post',
@@ -39,11 +43,23 @@ const Resetpassform = () => {
         axios.request(config)
         .then((response) => {
           console.log(JSON.stringify(response.data));
-          toast.error(response.data.Message, {
-            position: toast.POSITION.TOP_RIGHT
+          if(response.data.Status === "Successful"){
+            toast.success(response.data.Message, {
+              position: toast.POSITION.TOP_RIGHT
+            });  
 
-          });
-          navigate("/signin");
+            console.log(response.data.Status);
+            setTimeout(() => {
+              navigate("/signin");
+            }, 1500);
+          }
+          else{
+            toast.error(response.data.Message, {
+              position: toast.POSITION.TOP_RIGHT
+            });
+          }
+          
+          
         })
         .catch((error) => {
           console.log(error);
