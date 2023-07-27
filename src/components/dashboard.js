@@ -136,7 +136,11 @@ await axios.request(config)
 
   }, []);
     return(
-      <div className="container-fluid">
+      <div className="container-fluid" 
+      style={{ 
+        minHeight: '100vh',
+       }}
+      >
       <ToastContainer />
         <Sidebar
         chat={chat}

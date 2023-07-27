@@ -20,6 +20,7 @@ export const style = {
   signinbody: {
     padding: "0px",
     background: "#F9F9F9",
+    minheight: "100vh",
   },
   dashboardheading: {
     fontFamily: "Inter",
@@ -29,6 +30,7 @@ export const style = {
   },
   dashboardcontent:{
     // height:'1000% !important',
+    
     background:"#18663F"
   },
   socialicons:{

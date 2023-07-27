@@ -37,7 +37,7 @@ export default function PageTopNav({setchat,setShowModal}) {
         <Dropdown.Item className='text-light sidebar-text' onClick={()=>{
           setchat([])
         }} href="#/action-1">Reset Chat</Dropdown.Item>
-        <Dropdown.Item href="#/action-2" className='text-light'>FAQ</Dropdown.Item>
+        <Dropdown.Item href="/faq" className='text-light'>FAQ</Dropdown.Item>
         <Dropdown.Item href="#/action-3" className='text-light'>Help</Dropdown.Item>
         <Dropdown.Item href="#/action-4" className='text-light' onClick={()=>setShowModal(true)}>Change Location</Dropdown.Item>
       </Dropdown.Menu>

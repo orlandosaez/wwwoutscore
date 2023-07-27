@@ -44,7 +44,7 @@ useEffect(()=>{
       className="row"
       style={
         {
-          // maxWidth: "100vw",
+          minHeight: "100vh",
         }
       }
     >
