@@ -91,7 +91,9 @@ const SignupForm = () => {
           toast.success("Account Created Successfully", {
             position: toast.POSITION.TOP_RIGHT,
           })
-          navigate("/signin");
+          setTimeout(() => {
+            navigate("/signin");
+          }, 1500);
           // dispatch(userActions.setAuthToken(response.data.token));
         } catch (error) {
           console.log(error);
