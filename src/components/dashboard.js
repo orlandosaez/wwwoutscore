@@ -88,6 +88,7 @@ await axios.request(config)
   console.log(data)
   setcountry("United States")
   setShowModal(false)
+  navigate("/dashboard");
 })
 .catch((error) => {
   console.log(error);

@@ -23,7 +23,9 @@ function Sidebar({ children,chat,setchat,setShowModal,state,country }) {
 
 
 
-
+useEffect(()=>{
+  console.log(state,country)
+},[])
 
 
 
