@@ -3,7 +3,7 @@ import { Form } from 'react-bootstrap';
 import axios from 'axios'; 
 import { toast,ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useSelector } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 
 
 export default function FeedbackForm({index, chat, setdisliked}) {
@@ -14,12 +14,12 @@ export default function FeedbackForm({index, chat, setdisliked}) {
   
     
     const handleIrrelevantChange = (e) => {
-        setIsIrrelevant(e.target.checked);
+        setIsIrrelevant(!isIrrelevant);
         setIsNotFactual(false);
         };
 
     const handleNotFactualChange = (e) => {
-        setIsNotFactual(e.target.checked);
+        setIsNotFactual(!isNotFactual);
         setIsIrrelevant(false);
         };
 
@@ -112,13 +112,14 @@ export default function FeedbackForm({index, chat, setdisliked}) {
             type="checkbox"
             id="irrelevantCheckbox"
             checked={isIrrelevant}
-            onChange={handleIrrelevantChange}
+            // onChange={handleIrrelevantChange}
             style={{ display: "none" }}
           />
           <label
             className={` form-check-label btn ${
               isIrrelevant ? "btn-primary active" : "btn-light"
             }`}
+            onClick={handleIrrelevantChange}
             htmlFor="irrelevantCheckbox"
             style={{
               backgroundColor: isIrrelevant ? "#168356" : "transparent",
@@ -138,13 +139,14 @@ export default function FeedbackForm({index, chat, setdisliked}) {
             type="checkbox"
             id="notFactualCheckbox"
             checked={isNotFactual}
-            onChange={handleNotFactualChange}
+            // onChange={handleNotFactualChange}
             style={{ display: "none" }}
           />
           <label
             className={`form-check-label btn ${
               isNotFactual ? "btn-primary active" : "btn-light"
             }`}
+            onClick={handleNotFactualChange}
             htmlFor="notFactualCheckbox"
             style={{
               backgroundColor: isNotFactual ? "#168356" : "transparent",
@@ -177,7 +179,7 @@ export default function FeedbackForm({index, chat, setdisliked}) {
         <div className='col col-md-4 col-sm-12 feedbackbtn'
         
         >
-          <input type="submit" className="rounded-3 m-3 chatbutton p-2 " style={{ 
+          <input type="submit" className=" text-light rounded-3 m-3 chatbutton p-2 " style={{ 
             backgroundColor: '#168356',
           }}/>
 
