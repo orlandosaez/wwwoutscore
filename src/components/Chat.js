@@ -34,7 +34,7 @@ export default function Chat({chat,setchat}) {
     useEffect(()=>{
       var div = document.getElementById('yoyo');
       div.scrollTop = div.scrollHeight;
-    },[isLoading])
+    },[isLoading,chat])
     
    
   
@@ -165,6 +165,9 @@ export default function Chat({chat,setchat}) {
       button.style.color = '#168356'
     }
     setDisliked(true);
+    var div = document.getElementById('yoyo');
+    div.scrollTop = div.scrollHeight;
+    setchat(chat)
   };
 
 
@@ -369,6 +372,7 @@ export default function Chat({chat,setchat}) {
               onClick={(e)=>{
                 handleDislike(e,index);
                 setreRender(!reRender);
+                
               }}
               className={`btn ${
                 disliked ? "btn-primary" : "btn-outline-danger"
@@ -387,6 +391,7 @@ export default function Chat({chat,setchat}) {
 
         <FeedbackForm index={index} 
         chat={ chat }
+        setchat={setchat}
         setdisliked={setDisliked}
           />
               </>

@@ -6,7 +6,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { connect, useSelector } from 'react-redux';
 
 
-export default function FeedbackForm({index, chat, setdisliked}) {
+export default function FeedbackForm({index, chat,setchat, setdisliked}) {
     const [isIrrelevant, setIsIrrelevant] = useState(false);
     const [isNotFactual, setIsNotFactual] = useState(false);
     const auth_token = useSelector((state) => state.user.auth_token);
