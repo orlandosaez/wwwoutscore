@@ -167,23 +167,25 @@ export default function Chat({chat,setchat}) {
     let form  = document.getElementById(`dislike-form-${index}`);
     let button = document.getElementById(`dislikebutton-${index}`);
 
+if(form !== null){
+  
 
-
-    e.preventDefault();
-    if(form.classList.contains('d-none')){
-      form.classList.remove('d-none');
-      button.style.backgroundColor = "#168356";
-      button.style.color = '#fff'
-    }
-    else{
-      form.classList.add('d-none')
-      button.style.backgroundColor = "transparent";
-      button.style.color = '#168356'
-    }
-    setDisliked(true);
-    var div = document.getElementById('yoyo');
-    div.scrollTop = div.scrollHeight;
-    setchat(chat)
+  e.preventDefault();
+  if(form.classList.contains('d-none')){
+    form.classList.remove('d-none');
+    button.style.backgroundColor = "#168356";
+    button.style.color = '#fff'
+  }
+  else{
+    form.classList.add('d-none')
+    button.style.backgroundColor = "transparent";
+    button.style.color = '#168356'
+  }
+  setDisliked(true);
+  var div = document.getElementById('yoyo');
+  div.scrollTop = div.scrollHeight;
+  setchat(chat)
+}
   };
 
 
