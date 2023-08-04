@@ -98,53 +98,66 @@ export default function Chat({chat,setchat}) {
   const handleLike = async (e, index) => {
     let button = document.getElementById(`likebutton-${index}`);
   
-    button.style.backgroundColor = "#168356";
-    button.style.color = '#fff';
-     
+    
 
-    let data = JSON.stringify({
-      "feedback": true,
-      "suggestion": "null",
-      "question": chat[index-1].message,
-      "response": chat[index].message
-    });
+    
 
-    let config = {
-      method: 'post',
-      maxBodyLength: Infinity,
-      url: 'https://www.outscore.com/api/feedback',
-      headers: { 
-        'Content-Type': 'application/json', 
-        'Authorization': `Bearer ${auth_token}`
-      },
-      data : data
-    };
-
-    await axios.request(config)
-    .then((response) => {
-      console.log(JSON.stringify(response.data));
-      document.getElementById(`dislike-form-${index}`).classList.add('d-none');
-      toast.success('Feedback Submitted Successfully', {
-        position: toast.POSITION.TOP_RIGHT,
-      }
-     
-      );
-      button.style.backgroundColor = "transparent";
-      button.style.color = '#168356'
-      
-    })
-    .catch((error) => {
-      console.log(error);
-      toast.error('Something went wrong', {
-        position: toast.POSITION.TOP_RIGHT,
-      }
-      );
+    if(button.style.color === 'rgb(255, 255, 255)'){
       button.style.backgroundColor = "transparent";
       button.style.color = '#168356'
 
-    });    
-    setLiked(true);
-    setDisliked(false);
+    }
+    else{
+      button.style.backgroundColor = "#168356";
+      button.style.color = '#fff';
+      let data = JSON.stringify({
+        "feedback": true,
+        "suggestion": "null",
+        "question": chat[index-1].message,
+        "response": chat[index].message
+      });
+  
+      let config = {
+        method: 'post',
+        maxBodyLength: Infinity,
+        url: 'https://www.outscore.com/api/feedback',
+        headers: { 
+          'Content-Type': 'application/json', 
+          'Authorization': `Bearer ${auth_token}`
+        },
+        data : data
+      };
+  
+      await axios.request(config)
+      .then((response) => {
+        console.log(JSON.stringify(response.data));
+        document.getElementById(`dislike-form-${index}`).classList.add('d-none');
+        toast.success('Feedback Submitted Successfully', {
+          position: toast.POSITION.TOP_RIGHT,
+        }
+       
+        );
+        // button.style.backgroundColor = "transparent";
+        // button.style.color = '#168356'
+        
+      })
+      .catch((error) => {
+        console.log(error);
+        toast.error('Something went wrong', {
+          position: toast.POSITION.TOP_RIGHT,
+        }
+        );
+        // button.style.backgroundColor = "transparent";
+        // button.style.color = '#168356'
+  
+      });    
+      // setLiked(true);
+      setDisliked(false);
+
+    }
+     
+
+    
   };
   
 
@@ -153,6 +166,9 @@ export default function Chat({chat,setchat}) {
 
     let form  = document.getElementById(`dislike-form-${index}`);
     let button = document.getElementById(`dislikebutton-${index}`);
+
+
+
     e.preventDefault();
     if(form.classList.contains('d-none')){
       form.classList.remove('d-none');

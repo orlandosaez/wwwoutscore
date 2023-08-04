@@ -35,6 +35,7 @@ export default function FeedbackForm({index, chat,setchat, setdisliked}) {
         setIsNotFactual(false);
         otherInput.value = "";
 
+        
 
    
         let data = JSON.stringify({
@@ -64,11 +65,18 @@ export default function FeedbackForm({index, chat,setchat, setdisliked}) {
           toast.success('Feedback Submitted Successfully', {
             position: toast.POSITION.TOP_RIGHT,
           }
-          );
 
+          );
+          
+          button.onclick = () => {
+          }
+
+          //remove dislike form from dom
+
+          document.removeChild(form);
           form.classList.add('d-none');
-          button.style.backgroundColor = "transparent";
-          button.style.color = '#168356'
+          // button.style.backgroundColor = "transparent";
+          // button.style.color = '#168356'
 
 
           setdisliked(false);
@@ -83,7 +91,7 @@ export default function FeedbackForm({index, chat,setchat, setdisliked}) {
         
 
 
-
+      
         };
 
 
