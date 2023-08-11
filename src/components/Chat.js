@@ -73,8 +73,15 @@ export default function Chat({chat,setchat}) {
         await 
         axios.request(config)
         .then((response) => {
-            console.log(JSON.stringify(response.data.responce));
-            setchat((prevChat) => [...prevChat, { type: 'res', message: response.data.responce }]);
+          let responseType = 'text';
+          try {
+              if(JSON.parse(response.data.responce).response){
+                  responseType = JSON.parse(response.data.responce).type;
+              }
+          } catch (error) {
+              
+          }
+          setchat((prevChat) => [...prevChat, { type: 'res', message: response.data.responce, responseType: responseType }]);
           })
           
         .catch((error) => {
@@ -345,6 +352,7 @@ if(form !== null){
                 style={{ color: "#168356" }}
               >
                 {item.message}
+
               </h4>
             </div>
             )
@@ -367,7 +375,75 @@ if(form !== null){
               className=" px-4 flex-grow-1 bd-highlight"
               style={{ fontSize: "16px" }}
             >
-              {item.message}
+              
+              {
+                item.responseType === 'text' ? item.message : item.responseType === 'list' ? <>
+                <p>{JSON.parse(item.message).response}</p>
+                <ol>
+                  {
+                    JSON.parse(item.message).steps.map((step,ind)=>{
+                      return (
+                        <p key={ind}>{step}</p>
+                      )
+                    })
+                  }
+                </ol>
+                </> : 
+                <>
+                <table style={{ 
+                  borderCollapse: "collapse",
+                  border: "2px solid #168356",
+                  width: "100%",
+                 }}
+                 >
+                  <thead>
+                    <tr style={{ 
+                      borderCollapse: "collapse",
+                      border: "2px solid #168356",
+                      width: "100%",
+                     }}>
+                      {item.headers.map((head)=>{
+                        return (
+                          <th
+                          style={{ 
+                            borderCollapse: "collapse",
+                            border: "2px solid #168356",
+                           }}
+                           className="p-2"
+                          >{head}</th>
+                        )
+                      })}
+                      </tr>
+                  </thead>
+                      <tbody>
+                        {
+                          item.rows.map((row)=>{
+                            return (
+                              <tr style={{ 
+                                borderCollapse: "collapse",
+                                border: "2px solid #168356",
+                               }}>
+                                {
+                                  row.map((col)=>{
+                                    return (
+                                      <td style={{ 
+                                        borderCollapse: "collapse",
+                                        border: "2px solid #168356",
+
+                                       }}
+                                       className="p-2">{col}</td>
+                                    )
+                                  }
+                                  )
+                                }
+                              </tr>
+                            )
+                          })
+                        }
+                      </tbody> 
+                </table>
+                </>
+              }
             </p>
           </div>
           <div className="d-inline-block d-flex px-5 pb-4">

@@ -34,7 +34,6 @@ export default function ChatInput({chat,setchat,setisLoading,isLoading}) {
     const handleSendMessage = async (e) => {
 
 
-        console.log(message)
         e.preventDefault();
         if(auth_token === null){
             toast.error("Please Login First", {
@@ -51,8 +50,30 @@ export default function ChatInput({chat,setchat,setisLoading,isLoading}) {
         await 
         axios.request(config)
         .then((response) => {
-            console.log(JSON.stringify(response.data.responce));
-            setchat((prevChat) => [...prevChat, { type: 'res', message: response.data.responce }]);
+            let responseType = 'text';
+            
+            try {
+                if(JSON.parse(response.data.responce).response){
+                    console.log(JSON.parse(response.data.responce));
+                    console.log(JSON.parse(response.data.responce).response);
+                    responseType = JSON.parse(response.data.responce).type;
+                }
+            } catch (error) {
+                
+            }
+
+            console.log('restype');
+            console.log(responseType);
+
+            let resp = { type: 'res', message: response.data.responce, responseType: responseType }
+
+            if(responseType === 'table'){
+
+                let headers = JSON.parse(response.data.responce).response.data.headers;
+                let rows = JSON.parse(response.data.responce).response.data.rows;
+                resp = { ...resp, headers: headers, rows: rows };
+            }
+            setchat((prevChat) => [...prevChat, resp]);
           })
           
         .catch((error) => {
