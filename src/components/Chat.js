@@ -378,10 +378,11 @@ if(form !== null){
               
               {
                 item.responseType === 'text' ? item.message : item.responseType === 'list' ? <>
-                <p>{JSON.parse(item.message).response}</p>
+                {/* <p>{JSON.parse(item.message).response}</p> */}
                 <ol>
                   {
-                    JSON.parse(item.message).steps.map((step,ind)=>{
+                    // console.log(JSON.parse(item.message).response)
+                    JSON.parse(item.message).response.steps.map((step,ind)=>{
                       return (
                         <p key={ind}>{step}</p>
                       )
