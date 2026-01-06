@@ -1,8 +1,9 @@
 {
   "files": {
-    "main.css": "/static/css/main.959b3f75.css",
-    "main.js": "/static/js/main.08918022.js",
+    "main.css": "/static/css/main.93be0daf.css",
+    "main.js": "/static/js/main.5d23c4b2.js",
     "static/js/787.7fc4e965.chunk.js": "/static/js/787.7fc4e965.chunk.js",
+    "static/media/avatar.png": "/static/media/avatar.48de3d29e3e238120ffc.png",
     "static/media/Login.png": "/static/media/Login.e5e2e7a4d4714605db79.png",
     "static/media/Forget Password.png": "/static/media/Forget Password.ae2804af731f845ffbf7.png",
     "static/media/helpicon.svg": "/static/media/helpicon.52a6e06c30e41742756edb1a369ed37b.svg",
@@ -11,12 +12,12 @@
     "index.html": "/index.html",
     "static/media/locationicon.svg": "/static/media/locationicon.326ba372cd72c1515198490c94f54d48.svg",
     "static/media/hamburger.svg": "/static/media/hamburger.a6cd4e5123a48bbafb45653e177a7d41.svg",
-    "main.959b3f75.css.map": "/static/css/main.959b3f75.css.map",
-    "main.08918022.js.map": "/static/js/main.08918022.js.map",
+    "main.93be0daf.css.map": "/static/css/main.93be0daf.css.map",
+    "main.5d23c4b2.js.map": "/static/js/main.5d23c4b2.js.map",
     "787.7fc4e965.chunk.js.map": "/static/js/787.7fc4e965.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.959b3f75.css",
-    "static/js/main.08918022.js"
+    "static/css/main.93be0daf.css",
+    "static/js/main.5d23c4b2.js"
   ]
 }
